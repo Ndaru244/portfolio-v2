@@ -36,7 +36,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const stored = readStoredLocale();
-    if (stored !== "en") setLocaleState(stored);
+    if (stored !== "en") {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate locale from localStorage once
+      setLocaleState(stored);
+    }
   }, []);
 
   useEffect(() => {

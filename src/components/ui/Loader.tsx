@@ -45,8 +45,8 @@ function LogoSpinner({ reduceMotion }: { reduceMotion: boolean }) {
           aria-hidden="true"
         />
       )}
-      <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-border bg-muted">
-        <span className="text-foreground font-bold text-xl tracking-tight">
+      <div className="relative z-10 flex h-14 w-14 items-center justify-center rounded-[var(--radius)] bg-muted">
+        <span className="text-foreground font-display text-xl tracking-tight">
           ND
         </span>
       </div>

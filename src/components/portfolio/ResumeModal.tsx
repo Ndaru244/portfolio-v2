@@ -63,7 +63,7 @@ export default function ResumeModal({ open, onClose }: Props) {
           >
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
-                <h2 id="resume-title" className="text-xl font-semibold">
+                <h2 id="resume-title" className="font-display text-xl tracking-[-0.02em]">
                   {t("resumeTitle")}
                 </h2>
                 <p
@@ -77,9 +77,9 @@ export default function ResumeModal({ open, onClose }: Props) {
                 type="button"
                 variant="icon"
                 onClick={onClose}
-                aria-label={t("cancel")}
+                aria-label={t("close")}
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden />
               </Button>
             </div>
 

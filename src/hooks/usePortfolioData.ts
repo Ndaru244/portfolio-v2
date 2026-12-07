@@ -13,12 +13,17 @@ import {
 import {
   Profile,
   Project,
+  ProjectTrack,
   Skill,
   Experience,
   Certificate,
   Navigation,
   Settings,
 } from "@/types";
+import {
+  filterProjectsByTrack,
+  findProjectBySlug,
+} from "@/lib/project-routing";
 import {
   CACHE_KEY,
   subscribePortfolioCacheInvalidation,
@@ -128,10 +133,10 @@ export function usePortfolioData() {
 
   useEffect(() => {
     const cached = readCache();
-    if (cached && Date.now() - cached.timestamp < EXPIRATION_TIME) {
-      setData(cached.data);
-      lastFetchAtRef.current = cached.timestamp;
-    }
+    if (!(cached && Date.now() - cached.timestamp < EXPIRATION_TIME)) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate cache before remote fetch
+    setData(cached.data);
+    lastFetchAtRef.current = cached.timestamp;
   }, []);
 
   const fetchData = useCallback(async (isBackground = false) => {
@@ -237,5 +242,21 @@ export function usePortfolioData() {
     return () => window.clearInterval(interval);
   }, [fetchData]);
 
-  return { data, loading, isRefetching };
+  const getProjectsByTrack = useCallback(
+    (track: ProjectTrack) => filterProjectsByTrack(data.projects, track),
+    [data.projects],
+  );
+
+  const getProjectBySlug = useCallback(
+    (slug: string) => findProjectBySlug(data.projects, slug),
+    [data.projects],
+  );
+
+  return {
+    data,
+    loading,
+    isRefetching,
+    getProjectsByTrack,
+    getProjectBySlug,
+  };
 }

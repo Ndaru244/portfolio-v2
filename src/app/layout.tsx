@@ -1,40 +1,43 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Libre_Franklin, Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/providers";
 import "./globals.css";
 
-const geist = Geist({
+const display = Source_Serif_4({
   subsets: ["latin"],
-  variable: "--font-geist",
+  variable: "--font-display",
+  weight: ["400", "600"],
 });
 
-const geistMono = Geist_Mono({
+const text = Libre_Franklin({
   subsets: ["latin"],
-  variable: "--font-geist-mono",
+  variable: "--font-text",
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ndaru-portfolio.web.app"),
   title: {
-    default: "Ndaru Langgeng Santosa | UI/UX Designer & Web Developer",
+    default: "Ndaru Langgeng Santosa | UI/UX Designer & Software Engineer",
     template: "%s | Ndaru Langgeng Santosa Portfolio",
   },
   description:
-    "Ndaru Langgeng Santosa's portfolio. A UI/UX Designer and Web Developer based in Tangerang, Indonesia specializing in Next.js, modern design systems, and high-performance web applications.",
+    "Ndaru L Santosa — UI/UX Designer & Software Engineer in Tangerang. Bridging Figma decisions to production web and mobile.",
   keywords: [
     "Ndaru Langgeng Santosa",
     "UI/UX Designer Tangerang",
-    "Web Developer Indonesia",
-    "Next.js Developer Portfolio",
+    "Software Engineer Indonesia",
+    "Design System",
+    "Next.js Portfolio",
   ],
   authors: [{ name: "Ndaru Langgeng Santosa", url: "https://ndaru-portfolio.web.app" }],
   creator: "Ndaru Langgeng Santosa",
   publisher: "Ndaru Langgeng Santosa",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Ndaru Langgeng Santosa | Portfolio",
+    title: "Ndaru Langgeng Santosa | UI/UX Designer & Software Engineer",
     description:
-      "Creative Technologist & UI/UX Designer based in Indonesia. Explore the portfolio of Ndaru Langgeng Santosa.",
+      "Ndaru L Santosa — UI/UX Designer & Software Engineer in Tangerang. Bridging Figma decisions to production web and mobile.",
     url: "https://ndaru-portfolio.web.app",
     siteName: "Ndaru Langgeng Santosa Portfolio",
     locale: "id_ID",
@@ -50,8 +53,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ndaru Langgeng Santosa | Portfolio",
-    description: "Creative Technologist & UI/UX Designer based in Indonesia.",
+    title: "Ndaru Langgeng Santosa | UI/UX Designer & Software Engineer",
+    description:
+      "Ndaru L Santosa — UI/UX Designer & Software Engineer in Tangerang.",
     images: ["/assets/img/preview/preview.webp"],
     creator: "@ndaruls",
   },
@@ -66,12 +70,20 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#05070a" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -81,7 +93,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${geistMono.variable}`}
+      className={`${display.variable} ${text.variable}`}
       suppressHydrationWarning
     >
       <body className="antialiased font-sans">

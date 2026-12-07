@@ -20,10 +20,10 @@ export default function ImageWithFallback({
 
   if (!normalizedSrc || error) {
     return (
-      <div className="w-full h-full min-h-[150px] flex flex-col items-center justify-center bg-muted/30 text-muted-foreground border border-dashed border-border rounded-2xl">
-        <ImageOff className="w-6 h-6 opacity-40 mb-2" />
-        <span className="text-[10px] font-bold opacity-50 px-2 text-center">
-          {fallbackText || "N/A"}
+      <div className="w-full h-full min-h-[150px] flex flex-col items-center justify-center bg-muted text-muted-foreground rounded-[var(--radius)]">
+        <ImageOff className="w-6 h-6 opacity-40 mb-2" aria-hidden />
+        <span className="text-[10px] font-medium opacity-70 px-2 text-center">
+          [Placeholder] {fallbackText || "Image"}
         </span>
       </div>
     );

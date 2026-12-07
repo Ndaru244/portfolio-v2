@@ -1,5 +1,6 @@
 import {
   Project,
+  ProjectTrack,
   Skill,
   Experience,
   Certificate,
@@ -25,13 +26,13 @@ export const PROFILE_DATA = {
   id: "main_profile",
   data: {
     name: "Ndaru L Santosa",
-    role: "UI/UX Designer & Web Developer",
+    role: "UI/UX Designer & Software Engineer",
     location: "Tangerang, Indonesia",
     status: "Available for Hire",
     bio_short:
-      "Bridging the gap between creative design (Figma) and technical feasibility (Code).",
+      "Bridging creative design in Figma with technical feasibility in code.",
     bio_long:
-      "Bridging the gap between user-centric design and robust software engineering. With a background in full-stack development, I create beautiful, intuitive interfaces rooted in research and optimized for performance. I don't just design visuals; I build scalable systems that make sense to execute.",
+      "I bridge user-centered design and software engineering. With a full-stack background, I create intuitive interfaces grounded in research and tuned for performance, then turn them into products that can ship.",
     socials: {
       github: "https://github.com/Ndaru244",
       linkedin: "https://linkedin.com/in/ndaru-langgeng-santosa-2b926b1a6/",
@@ -49,7 +50,7 @@ export const PROFILE_DATA = {
         bio_short:
           "Bridging creative design in Figma with technical feasibility in code.",
         bio_long:
-          "I bridge user-centered design and robust software engineering. With a full-stack background, I create intuitive interfaces grounded in research and optimized for performance, then turn them into scalable products.",
+          "I bridge user-centered design and software engineering. With a full-stack background, I create intuitive interfaces grounded in research and tuned for performance, then turn them into products that can ship.",
       },
       id: {
         role: "UI/UX Designer & Software Engineer",
@@ -58,7 +59,7 @@ export const PROFILE_DATA = {
         bio_short:
           "Menjembatani desain kreatif di Figma dengan kelayakan teknis dalam kode.",
         bio_long:
-          "Saya menjembatani desain yang berpusat pada pengguna dan software engineering yang kuat. Dengan latar belakang full-stack, saya merancang antarmuka intuitif berbasis riset, mengoptimalkannya untuk performa, lalu mewujudkannya menjadi produk yang scalable.",
+          "Saya menjembatani desain yang berpusat pada pengguna dan software engineering. Dengan latar belakang full-stack, saya merancang antarmuka intuitif berbasis riset, menyesuaikannya untuk performa, lalu mewujudkannya menjadi produk yang bisa di-ship.",
       },
     },
   },
@@ -76,9 +77,10 @@ export const SKILLS_DATA: Omit<Skill, "id">[] = [
   { name: "HTML/CSS", category: "tech", order: 1 },
   { name: "Next.js", category: "tech", order: 2 },
   { name: "PHP", category: "tech", order: 3 },
-  { name: "CodeIgniter", category: "tech", order: 4 },
-  { name: "MySQL", category: "tech", order: 5 },
-  { name: "Flutter", category: "tech", order: 6 },
+  { name: "Laravel", category: "tech", order: 4 },
+  { name: "CodeIgniter", category: "tech", order: 5 },
+  { name: "MySQL", category: "tech", order: 6 },
+  { name: "Flutter", category: "tech", order: 7 },
 ];
 
 export const EXPERIENCE_DATA: {
@@ -89,24 +91,24 @@ export const EXPERIENCE_DATA: {
     id: "tarung-bersama-teknologi",
     data: {
       company: "PT Tarung Bersama Teknologi",
-      role: "Frontend Engineer",
-      period: "Jan 2026 - Apr 2026",
+      role: "Frontend Developer",
+      period: "Jan 2026 - 5 Des 2026",
       description:
-        "As Frontend Engineer at PT Tarung Bersama Teknologi (IT vendor/consultant), built ArCore frontend modules for client Arsari Tambang: Data Offshore, Production & Cost, and Timesheet & Equipment UIs (Next.js, React, TypeScript) with Redux Toolkit and interactive dashboards.",
+        "As Frontend Developer at PT Tarung Bersama Teknologi (IT vendor/consultant): built core DigiProc Hydro (HYROC) e-procurement modules for Pertamina Patra Niaga (Tender Opening, Invitation, Offer, Evaluation, Improvement & Clarification, Negotiation, shared offer-domain kernel, dynamic RBAC); earlier delivered ArCore frontend modules for Arsari Tambang (Data Offshore, Production & Cost, Timesheet & Equipment).",
       type: "work",
       order: 0,
       translations: {
         id: {
-          role: "Frontend Engineer",
-          period: "Jan 2026 - Apr 2026",
+          role: "Frontend Developer",
+          period: "Jan 2026 - 5 Des 2026",
           description:
-            "Sebagai Frontend Engineer di PT Tarung Bersama Teknologi (vendor/IT consultant), membangun modul frontend ArCore untuk client Arsari Tambang: UI Data Offshore, Production & Cost, serta Timesheet & Equipment (Next.js, React, TypeScript) dengan Redux Toolkit dan dashboard interaktif.",
+            "Sebagai Frontend Developer di PT Tarung Bersama Teknologi (vendor/IT consultant): membangun modul inti DigiProc Hydro (HYROC) e-procurement untuk Pertamina Patra Niaga (Tender Opening, Invitation, Offer, Evaluation, Improvement & Clarification, Negotiation, shared offer-domain kernel, RBAC dinamis); sebelumnya mengerjakan modul frontend ArCore untuk Arsari Tambang (Data Offshore, Production & Cost, Timesheet & Equipment).",
         },
         en: {
-          role: "Frontend Engineer",
-          period: "Jan 2026 - Apr 2026",
+          role: "Frontend Developer",
+          period: "Jan 2026 - Dec 5, 2026",
           description:
-            "As Frontend Engineer at PT Tarung Bersama Teknologi (IT vendor/consultant), built ArCore frontend modules for client Arsari Tambang: Data Offshore, Production & Cost, and Timesheet & Equipment UIs (Next.js, React, TypeScript) with Redux Toolkit and interactive dashboards.",
+            "As Frontend Developer at PT Tarung Bersama Teknologi (IT vendor/consultant): built core DigiProc Hydro (HYROC) e-procurement modules for Pertamina Patra Niaga (Tender Opening, Invitation, Offer, Evaluation, Improvement & Clarification, Negotiation, shared offer-domain kernel, dynamic RBAC); earlier delivered ArCore frontend modules for Arsari Tambang (Data Offshore, Production & Cost, Timesheet & Equipment).",
         },
       },
     },
@@ -118,7 +120,7 @@ export const EXPERIENCE_DATA: {
       role: "Web Developer",
       period: "Des 2025 - Feb 2026",
       description:
-        "Built Sadulas, an integrated school information system with a public portal, admin dashboard, digital correspondence, and student records. Extended the platform with E-Absensi (Jan–Feb 2026), an offline-first attendance module with RBAC and printable PDF reports.",
+        "Built Sadulas for SDN Sunter Agung 12 PG and E-Absensi. Evolved Sadulas to Laravel + Inertia + React with integrated Absensi and SPJ/Ekskul Report modules.",
       type: "Contract",
       order: 1,
       translations: {
@@ -126,13 +128,13 @@ export const EXPERIENCE_DATA: {
           role: "Web Developer",
           period: "Des 2025 - Feb 2026",
           description:
-            "Mengembangkan Sadulas, sistem informasi sekolah terintegrasi dengan portal publik, dashboard admin, surat digital, dan arsip siswa. Memperluas platform dengan E-Absensi (Jan–Feb 2026), modul absensi offline-first ber-RBAC dan laporan PDF siap cetak.",
+            "Membangun Sadulas untuk SDN Sunter Agung 12 PG dan E-Absensi. Mengembangkan Sadulas ke Laravel + Inertia + React dengan modul Absensi dan SPJ/Ekskul Report terintegrasi.",
         },
         en: {
           role: "Web Developer",
           period: "Dec 2025 - Feb 2026",
           description:
-            "Built Sadulas, an integrated school information system with a public portal, admin dashboard, digital correspondence, and student records. Extended the platform with E-Absensi (Jan–Feb 2026), an offline-first attendance module with RBAC and printable PDF reports.",
+            "Built Sadulas for SDN Sunter Agung 12 PG and E-Absensi. Evolved Sadulas to Laravel + Inertia + React with integrated Absensi and SPJ/Ekskul Report modules.",
         },
       },
     },
@@ -209,14 +211,100 @@ export const EXPERIENCE_DATA: {
 
 export const CERTIFICATES_DATA: Omit<Certificate, "id">[] = [
   {
-    title: "Test Layout",
-    issuer: "Test / Test",
-    date: "2023",
-    credentialUrl: "https://coursera.org",
+    title: "Web Programmer BNSP",
+    issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
+    date: "Issued 2 Mar 2023 · Expires 2 Mar 2026",
+    credentialUrl:
+      "https://drive.google.com/file/d/1O-eG5DWTO45sh8V3UY7ixox7iSK8j6jN/view",
     order: 0,
     translations: {
-      id: { title: "Test Layout" },
-      en: { title: "Test Layout" },
+      id: {
+        title: "Web Programmer BNSP",
+        issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
+        date: "Terbit 2 Mar 2023 · Berlaku hingga 2 Mar 2026",
+      },
+      en: {
+        title: "Web Programmer BNSP",
+        issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
+        date: "Issued 2 Mar 2023 · Expires 2 Mar 2026",
+      },
+    },
+  },
+  {
+    title: "OJT UI/UX Design",
+    issuer: "PT Solvera Global Teknologi",
+    date: "Issued 2025 · Credential expires 1 Oct 2025",
+    credentialUrl:
+      "https://drive.google.com/file/d/1ujVLwGX61WNTa-7iqxVCE42rGQyuOt60/view",
+    order: 1,
+    translations: {
+      id: {
+        title: "OJT UI/UX Design",
+        issuer: "PT Solvera Global Teknologi",
+        date: "Terbit 2025 · Credential berlaku hingga 1 Okt 2025",
+      },
+      en: {
+        title: "OJT UI/UX Design",
+        issuer: "PT Solvera Global Teknologi",
+        date: "Issued 2025 · Credential expires 1 Oct 2025",
+      },
+    },
+  },
+  {
+    title: "Learn Complete Modern Front-End Web Development Step-by-Step",
+    issuer: "Udemy",
+    date: "Completed 8 Nov 2025",
+    credentialUrl: "https://ude.my/UC-f66d1e1d-afd0-42f4-ae69-7821a1e2bb64",
+    order: 2,
+    translations: {
+      id: {
+        title: "Learn Complete Modern Front-End Web Development Step-by-Step",
+        issuer: "Udemy",
+        date: "Selesai 8 Nov 2025",
+      },
+      en: {
+        title: "Learn Complete Modern Front-End Web Development Step-by-Step",
+        issuer: "Udemy",
+        date: "Completed 8 Nov 2025",
+      },
+    },
+  },
+  {
+    title: "The Complete Flutter and Dart Guide",
+    issuer: "Udemy",
+    date: "Completed 8 Nov 2025",
+    credentialUrl: "https://ude.my/UC-9ec8d0f3-13b0-4a79-bae5-cf498e89c717",
+    order: 3,
+    translations: {
+      id: {
+        title: "The Complete Flutter and Dart Guide",
+        issuer: "Udemy",
+        date: "Selesai 8 Nov 2025",
+      },
+      en: {
+        title: "The Complete Flutter and Dart Guide",
+        issuer: "Udemy",
+        date: "Completed 8 Nov 2025",
+      },
+    },
+  },
+  {
+    title: "PHP MySQL & CodeIgniter Course: Complete Guide",
+    issuer: "Udemy",
+    date: "Completed 8 Nov 2025",
+    credentialUrl: "https://ude.my/UC-b7d19a84-87b9-4de9-b65b-6efab2826515",
+    order: 4,
+    translations: {
+      id: {
+        title: "PHP MySQL & CodeIgniter Course: Complete Guide",
+        issuer: "Udemy",
+        date: "Selesai 8 Nov 2025",
+      },
+      en: {
+        title: "PHP MySQL & CodeIgniter Course: Complete Guide",
+        issuer: "Udemy",
+        date: "Completed 8 Nov 2025",
+      },
     },
   },
 ];
@@ -224,13 +312,13 @@ export const CERTIFICATES_DATA: Omit<Certificate, "id">[] = [
 export const SERVICES_DATA: Omit<Service, "id">[] = [
   {
     title: "UI/UX Design",
-    description: "Research-driven interfaces, design systems, and high-fidelity prototypes.",
+    description: "Research-driven interfaces, design systems, prototypes, and handoff.",
     icon: "palette",
     order: 0,
   },
   {
     title: "Web Development",
-    description: "Production-ready Next.js and PHP applications with maintainable architecture.",
+    description: "Production Next.js and PHP apps — stack, constraints, and what shipped.",
     icon: "code",
     order: 1,
   },
@@ -316,7 +404,7 @@ export const NAVIGATION_DATA: Navigation = {
 export const SETTINGS_DATA: Settings = {
   siteUrl: "https://ndaru-portfolio.web.app",
   defaultTheme: "dark",
-  showCertificates: false,
+  showCertificates: true,
   showTechStack: true,
   showTestimonials: false,
   contactEmail: "mailto:ndarulanggeng110@gmail.com",
@@ -324,16 +412,17 @@ export const SETTINGS_DATA: Settings = {
 
 export const SEO_DATA: SeoConfig = {
   siteName: "Ndaru Langgeng Santosa Portfolio",
-  title: "Ndaru Langgeng Santosa | UI/UX Designer & Web Developer",
+  title: "Ndaru Langgeng Santosa | UI/UX Designer & Software Engineer",
   description:
-    "Portfolio of Ndaru Langgeng Santosa — UI/UX Designer and Web Developer based in Tangerang, Indonesia.",
+    "Ndaru L Santosa — UI/UX Designer & Software Engineer in Tangerang. Bridging Figma decisions to production web and mobile.",
   keywords: [
     "Ndaru Langgeng Santosa",
     "UI/UX Designer Tangerang",
-    "Web Developer Indonesia",
+    "Software Engineer Indonesia",
+    "Design System",
     "Next.js Portfolio",
   ],
-  ogImage: "",
+  ogImage: "/assets/img/preview/preview.webp",
   canonicalBase: "https://ndaru-portfolio.web.app",
   twitterHandle: "@ndaruls",
   locale: "id_ID",
@@ -348,10 +437,121 @@ export const RESUME_DATA: Resume = {
       url: "/cv/cv-dev.html?print=1",
     },
   ],
-  updatedAt: "2026-08-11",
+  updatedAt: "2026-12-07",
 };
 
 export const PROJECTS_DATA: { id: string; data: Project }[] = [
+  {
+    id: "digiproc-hydro",
+    data: {
+      id: "digiproc-hydro",
+      title: "HYROC",
+      industry: "Energy / Procurement",
+      platform: "Web",
+      discipline: "Frontend",
+      client: "Pertamina Patra Niaga",
+      role: "Frontend Developer",
+      status: "Completed",
+      order: 0,
+      featured: true,
+      overview: {
+        title: "Project Overview",
+        description:
+          "HYROC (DigiProc Hydro) adalah platform e-procurement hidrokarbon enterprise untuk PT Pertamina Patra Niaga (Gasoline, Avtur, HSD, LPG). Dikerjakan melalui PT Tarung Bersama Teknologi. Kontribusi utama: modul inti Tender Opening, Invitation, Offer, Tender Evaluation, Improvement & Clarification, Negotiation, shared offer-domain kernel, serta RBAC dinamis berbasis menu.",
+      },
+      problem:
+        "Alur pengadaan non-crude melibatkan panitia internal (OIDC IDAMAN) dan mitra eksternal (login + MFA) dengan aturan pricing multi-varian, klarifikasi dua arah, dan negosiasi timer yang harus konsisten lintas modul tanpa circular dependency.",
+      research:
+        "Pemetaan siklus end-to-end: portal publik & onboarding mitra, tender preparation, opening/HPS/freight/invitation/offer, evaluasi & clarification/improvement, negosiasi buyer–supplier, hingga awarding dan master data/admin.",
+      constraints:
+        "React 19 + CRA/CRACO, multi-base API runtime config, isolasi data multi-bidder, boundary ESLint antar pages, serta keamanan enterprise (OIDC, MFA, CSP/HSTS, SAST/SCA/DAST di Jenkins).",
+      solution:
+        "Membangun UI alur pengadaan end-to-end, mengekstraksi shared offer-domain kernel, mengimplementasikan ruang negosiasi real-time (dual-line Gasoline, multi-ratio LPG, chat, ranking dampak finansial), serta migrasi otorisasi ke dynamic menu-based RBAC.",
+      engineeringDecision:
+        "Shared domain di src/shared/offer-domain/ dengan no-restricted-imports; adapter te-bridge untuk Improvement & Clarification; PermissionContext + ProtectedRoute + <Can>; alphaDecimal/lineBatch/awardingCandidates teruji Jest; config API via window.__APP_CONFIG__ saat container start.",
+      responsibilities:
+        "Frontend engineering modul inti pengadaan, shared domain + unit test, RBAC & Menu Management, polish dashboard/auth, serta ekspor laporan Excel/PDF/DOCX pada evaluasi dan negosiasi.",
+      challenges:
+        "Menjaga konsistensi aturan bisnis lintas 4+ modul, isolasi payload multi-bidder (camelCase/PascalCase), presisi Alpha 2 desimal dengan terbilang EN, dan dual-line batching negosiasi dengan retry error transien.",
+      lessonsLearned:
+        "Domain kernel + boundary lint lebih efektif mencegah duplikasi dan circular import daripada membiarkan pages saling impor di aplikasi enterprise besar.",
+      impact: [
+        { label: "Core Modules", value: "6 procurement workflows" },
+        { label: "AuthZ", value: "3-layer dynamic RBAC" },
+        { label: "Tests", value: "Jest domain + Playwright RBAC" },
+      ],
+      duration: "Jun 2026 - 5 Des 2026",
+      team: { size: 4, role: "Frontend Developer" },
+      links: {
+        live: null,
+        github: null,
+        figma: null,
+      },
+      sections: [
+        {
+          id: "key-modules",
+          title: "Frontend Modules",
+          type: "list",
+          layout: "grid",
+          items: [
+            {
+              label: "Tender Opening & Invitation",
+              value:
+                "Pra-penawaran panitia (Proposal Validity, Request HPS, invite DMUT, freight) dan portal Accept/Decline undangan untuk Registered Supplier.",
+            },
+            {
+              label: "Offer & Evaluation",
+              value:
+                "Input Alpha multi-varian (Dyed/Undyed, FOB Origin, LPG cargo ratio), counter-terms, evaluasi multi-bidder terisolasi, klarifikasi Agree & Lock, serta lock gate sebelum negotiation selection.",
+            },
+            {
+              label: "Negotiation & Foundation",
+              value:
+                "Ruang harga buyer/supplier ber-timer, dual-line batching, floating chat, ranking dampak finansial, shared offer-domain kernel, dan Menu Management RBAC.",
+            },
+          ],
+        },
+        {
+          id: "tech-architecture",
+          title: "Frontend Architecture",
+          type: "grid",
+          layout: "grid",
+          items: [
+            {
+              label: "Core Stack",
+              value:
+                "• React 19\n• CRA + CRACO\n• Redux Toolkit\n• React Router v7",
+            },
+            {
+              label: "Domain & AuthZ",
+              value:
+                "• shared/offer-domain\n• PermissionContext / <Can>\n• OIDC IDAMAN + MFA",
+            },
+            {
+              label: "Quality & Delivery",
+              value:
+                "• Jest + Playwright RBAC\n• Docker / Nginx / Azure\n• Jenkins SAST·SCA·DAST",
+            },
+          ],
+        },
+      ],
+      techStack: [
+        tech("React", "react"),
+        tech("Redux Toolkit", "redux"),
+        tech("React Router", "react-router"),
+        tech("Bootstrap", "bootstrap"),
+        tech("Formik", "formik"),
+        tech("Jest", "jest"),
+      ],
+      thumbnail: "/assets/img/preview/DigiProc-Landing.webp",
+      gallery: [
+        "/assets/img/preview/DigiProc-Landing.webp",
+        "/assets/img/preview/DigiProc-Login.webp",
+        "/assets/img/preview/DigiProc-Dashboard.webp",
+        "/assets/img/preview/DigiProc-Announcements.webp",
+      ],
+    },
+  },
   {
     id: "arcore",
     data: {
@@ -361,9 +561,9 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       platform: "Web",
       discipline: "Frontend",
       client: "Arsari Tambang",
-      role: "Frontend Engineer",
+      role: "Frontend Developer",
       status: "Completed",
-      order: 0,
+      order: 1,
       featured: true,
       overview: {
         title: "Project Overview",
@@ -391,7 +591,7 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
         { label: "Stack", value: "Next.js + Redux Toolkit" },
       ],
       duration: "Jan 2026 - Apr 2026",
-      team: { size: 4, role: "Frontend Engineer" },
+      team: { size: 4, role: "Frontend Developer" },
       links: {
         live: null,
         github: null,
@@ -471,7 +671,7 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "SDN Sunter Agung 12 PG",
       role: "Web Developer",
       status: "Completed",
-      order: 1,
+      order: 2,
       featured: true,
       overview: {
         title: "Project Overview",
@@ -581,39 +781,39 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       discipline: "Fullstack",
       client: "SDN Sunter Agung 12 PG",
       role: "Web Developer",
-      status: "Completed",
-      order: 2,
+      status: "Live",
+      order: 3,
       featured: true,
       overview: {
         title: "Executive Summary",
         description:
-          "Sadulas adalah sistem informasi sekolah terintegrasi yang mencakup portal publik dan dashboard admin untuk manajemen konten, surat, dan arsip siswa (Klapper). Platform kemudian diperluas dengan modul E-Absensi untuk absensi digital offline-first.",
+          "Sadulas adalah platform sistem sekolah (Laravel + Inertia + React) dengan core CMS, surat, master siswa, situs publik, Absensi terintegrasi, dan SPJ / Ekskul Report (wizard, index absensi, DOCX).",
       },
       problem:
-        "Staf sekolah mengelola konten website, surat, dan data siswa melalui proses manual yang tersebar, sehingga pencarian data lambat dan risiko kesalahan tinggi.",
+        "Sekolah butuh SIS terpadu yang reusable, absensi terintegrasi, dan pelaporan SPJ ekskul dalam satu codebase.",
       research:
-        "Requirement gathering bersama staf TU dan guru; mapping alur persuratan masuk/keluar serta kebutuhan arsip Klapper.",
+        "Port kebutuhan SIS ke arsitektur multi-modul; mapping peran admin/TU/guru/pelatih dan alur SPJ ekskul (jurnal, absensi, dokumentasi, DOCX).",
       constraints:
-        "Stack PHP/CodeIgniter 4, shared hosting, kebutuhan CMS tanpa intervensi developer, dan deadline singkat.",
+        "Satu codebase Laravel dengan Absensi & SPJ built-in; deploy shared hosting / Hostinger.",
       solution:
-        "Membangun portal publik + admin CMS dengan modul Surat dan Klapper terintegrasi dalam satu dashboard.",
+        "Membangun ulang Sadulas di Laravel + Inertia + React: core SIS, Absensi terintegrasi, dan SPJ Ekskul Report (wizard + DOCX) dalam satu produk.",
       engineeringDecision:
-        "MVC CodeIgniter 4 dengan skema relasional terpisah per modul untuk skalabilitas dan audit trail sederhana.",
+        "Inertia + React untuk admin UX; Absensi & SPJ sebagai modul produk; MySQL sebagai source of truth per instalasi.",
       responsibilities:
-        "Architecture, database design, admin CRUD, authentication, SEO teknis, dan deployment production.",
+        "Architecture platform, port fitur core, modul Absensi & SPJ, auth/RBAC, design system, dan deploy pipeline.",
       challenges:
-        "Menyatukan alur administratif yang berbeda tanpa menambah beban belajar staf non-teknis.",
+        "Menyatukan CMS, absensi, dan SPJ ekskul dalam satu stack tanpa membebani UX staf non-teknis.",
       lessonsLearned:
-        "Admin UX yang sederhana lebih berharga daripada fitur kompleks untuk pengguna operasional harian.",
+        "Codebase modular lebih scalable untuk multi-sekolah daripada fork per klien.",
       impact: [
-        { label: "Workflow", value: "Digitalized letter & student records" },
-        { label: "Ops", value: "Single dashboard for staff" },
+        { label: "Platform", value: "Satu SIS multi-modul" },
+        { label: "New", value: "SPJ Ekskul Report + DOCX" },
       ],
-      duration: "Dec 2025 - Jan 2026",
+      duration: "Des 2025 - Ongoing",
       team: { size: 1, role: "Solo Fullstack" },
       links: {
         live: "https://sdnsunteragung12pg.sch.id/",
-        github: null,
+        github: "https://github.com/Ndaru244/sistem-sekolah/tree/sadulas",
         figma: null,
       },
       sections: [
@@ -624,60 +824,53 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
           layout: "grid",
           items: [
             {
-              label: "Public Portal & Company Profile",
+              label: "Portal & CMS",
               value:
-                "Portal representasi digital yang menyajikan informasi profil sekolah, fasilitas, dan berita/artikel terkini kepada publik.",
+                "Situs publik, manajemen halaman, artikel, profil, auth/roles, dan dashboard admin.",
             },
             {
-              label: "Admin Dashboard (CMS)",
+              label: "Surat & Klapper",
               value:
-                "Pusat kendali dengan antarmuka intuitif untuk mengelola informasi website secara dinamis tanpa perlu intervensi kode.",
+                "Persuratan masuk/keluar dan master data siswa (Klapper) dalam satu admin shell.",
             },
             {
-              label: "Manajemen Surat",
+              label: "Absensi",
               value:
-                "Modul digitalisasi alur persuratan (masuk/keluar) yang memudahkan staf tata usaha dalam pelacakan dan pengarsipan dokumen.",
+                "Input harian H/S/I/A, kunci rekap, akses per kelas, dan export PDF dalam modul terintegrasi.",
             },
             {
-              label: "Klapper Siswa",
+              label: "SPJ / Ekskul Report",
               value:
-                "Sistem arsip data induk siswa yang scalable, mempercepat pencarian data historis dan meminimalisir redundansi data administratif.",
+                "Wizard SPJ ekskul (metadata, jurnal, index absensi, dokumentasi), lock, trash, activity log, dan generate DOCX.",
             },
           ],
         },
         {
-          id: "workflow",
-          title: "Development Workflow",
-          type: "timeline",
-          layout: "timeline",
+          id: "tech-architecture",
+          title: "Architecture",
+          type: "grid",
+          layout: "grid",
           items: [
             {
-              label: "Phase 1: Architecture & Database",
-              badge: "Planning",
+              label: "Stack",
               value:
-                "• Analisis kebutuhan administratif bersama SDN Sunter Agung 12 PG.\n• Merancang skema database relasional untuk modul Surat dan Klapper.\n• Konfigurasi arsitektur MVC menggunakan CodeIgniter 4.",
+                "• Laravel + Inertia\n• React + Tailwind + Vite\n• MySQL",
             },
             {
-              label: "Phase 2: Core Engineering",
-              badge: "Development",
+              label: "Modular product",
               value:
-                "• Membangun Admin Dashboard dan CRUD Artikel, Profil, Data Siswa.\n• Validasi input dan manajemen sesi (Authentication).",
-            },
-            {
-              label: "Phase 3: Security & Deployment",
-              badge: "Release",
-              value:
-                "• Audit keamanan (CSP & HSTS), QA responsivitas, SEO teknis, deployment & caching.",
+                "• Core SIS + Absensi + SPJ\n• Modular per instalasi sekolah\n• Deploy Hostinger / shared hosting",
             },
           ],
         },
       ],
       techStack: [
-        tech("CodeIgniter 4", "codeigniter"),
-        tech("PHP", "php"),
+        tech("Laravel", "laravel"),
+        tech("Inertia", "inertia"),
+        tech("React", "react"),
+        tech("Tailwind CSS", "tailwind"),
         tech("MySQL", "mysql"),
-        tech("Tailwind", "tailwind"),
-        tech("JavaScript", "javascript"),
+        tech("Vite", "vite"),
       ],
       thumbnail: "/assets/img/preview/Sadulas-Public.webp",
       gallery: [
@@ -700,12 +893,12 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "Solvera Global Teknologi",
       role: "UI/UX Designer",
       status: "Completed",
-      order: 3,
+      order: 4,
       featured: true,
       overview: {
         title: "Project Overview",
         description:
-          "Proyek ini bertujuan untuk mentransformasi identitas digital Solvera.id agar selaras dengan posisinya sebagai mitra teknologi global. Fokus utama adalah audit UI lama, merumuskan bahasa visual baru, serta memastikan IA yang optimal untuk konversi prospek bisnis.",
+          "Audit heuristik UI solvera.id, revamp komponen dan grid responsif, style guide Figma, serta handoff ke developer eksternal (Okt–Des 2025).",
       },
       problem:
         "Website korporat terasa usang, inkonsisten secara visual, dan sulit menavigasi layanan utama.",
@@ -718,14 +911,14 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       engineeringDecision:
         "Komponen-first design system ringan agar mudah diimplementasikan tanpa over-engineering.",
       responsibilities:
-        "Audit, visual revamp, component library, handoff docs, Design QA.",
+        "Audit UX, visual revamp, component library, handoff docs, Design QA.",
       challenges:
         "Menyeimbangkan modernitas visual dengan kepercayaan brand B2B.",
       lessonsLearned:
         "Dokumentasi handoff yang jelas mengurangi friction implementasi jauh lebih efektif daripada mockup saja.",
       impact: [
-        { label: "Identity", value: "Modernized corporate UI" },
-        { label: "Handoff", value: "Complete Figma style guide" },
+        { label: "Identity", value: "Komponen UI korporat diperbarui" },
+        { label: "Handoff", value: "Style guide Figma terdokumentasi" },
       ],
       duration: "Oct 2025 - Dec 2025",
       team: { size: 2, role: "UI/UX Designer" },
@@ -789,7 +982,7 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "Bhinneka Alam Nusantara",
       role: "UI/UX Designer",
       status: "Completed",
-      order: 4,
+      order: 5,
       featured: true,
       overview: {
         title: "Executive Summary",
@@ -797,11 +990,11 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
           "SIALAM merupakan aplikasi pendaftaran pendakian gunung yang mempermudah proses administrasi bagi pendaki dan pengelola. Pengguna dapat membuat dan mengelola regu pendakian, termasuk menambahkan anggota via undangan tanpa input data manual.",
       },
       problem:
-        "Pendaftaran pendakian masih fragmentasi antara proses manual dan sistem lama yang membebani admin & pendaki.",
+        "Pendaftaran pendakian terpecah antara proses manual dan sistem lama, memberatkan admin dan pendaki.",
       research:
         "Requirement gathering dengan PO & BA; validasi konsep via high-fidelity prototype.",
       constraints:
-        "Ekosistem mobile-first, kebutuhan design system yang scalable, dan handoff ke multiple developers.",
+        "Ekosistem mobile-first, design system reusable, dan handoff ke beberapa developer.",
       solution:
         "Design system + prototype alur regu/undangan, ekspansi ke landing web, dan dokumentasi handoff.",
       engineeringDecision:
@@ -813,8 +1006,8 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       lessonsLearned:
         "Refactor design system lebih awal menghemat biaya iterasi di fase scale.",
       impact: [
-        { label: "Usability", value: "25% better task completion" },
-        { label: "System", value: "Scalable design system" },
+        { label: "Usability", value: "+25% penyelesaian tugas" },
+        { label: "System", value: "Design system Figma reusable" },
       ],
       duration: "Sep 2022 - Oct 2024",
       team: { size: 4, role: "UI/UX Designer" },
@@ -871,12 +1064,12 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "Omhut Parkopi",
       role: "Web Developer",
       status: "Completed",
-      order: 5,
+      order: 6,
       featured: true,
       overview: {
         title: "Project Context",
         description:
-          "Solusi digital untuk mengatasi inefisiensi operasional pada kedai kopi konvensional. Sistem mentransformasi pemesanan manual menjadi pengalaman Self-Service Kiosk berbasis web dengan sinkronisasi stok real-time.",
+          "Kiosk self-service berbasis web (PHP/CodeIgniter 3) untuk menu, cart AJAX, tracking pesanan, dan sinkronisasi stok.",
       },
       problem:
         "Antrian fisik dan pencatatan stok manual memperlambat layanan kedai.",
@@ -893,10 +1086,10 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       lessonsLearned:
         "Optimasi alur pesan lebih berdampak daripada rewrite stack di fase awal.",
       impact: [
-        { label: "Queue", value: "Reduced physical wait" },
-        { label: "Stock", value: "Real-time sync" },
+        { label: "Ordering", value: "Self-service kiosk (browser)" },
+        { label: "Stock", value: "Sinkronisasi stok real-time" },
       ],
-      duration: "4 Months",
+      duration: "4 bulan",
       team: { size: 1, role: "Solo Developer" },
       links: {
         github: "https://github.com/Ndaru244/omhut",
@@ -952,12 +1145,12 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "Crooked Indonesia",
       role: "Web Developer",
       status: "Archived",
-      order: 6,
+      order: 7,
       featured: true,
       overview: {
         title: "Project Overview",
         description:
-          "Platform katalog digital untuk brand fashion lokal yang dirancang untuk skalabilitas produk tinggi. Fokus pada infrastruktur backend untuk inventaris dinamis, filtering kompleks, dan integrasi API ke frontend.",
+          "Backend katalog PHP/CodeIgniter untuk inventaris dinamis, filter produk, dan API ke frontend (kontrak 6 bulan).",
       },
       problem:
         "Katalog produk tumbuh cepat tanpa fondasi backend yang efisien untuk filter dan inventaris.",
@@ -971,10 +1164,10 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       responsibilities: "Backend architecture, design sync, monitoring & patches.",
       challenges: "Menjaga uptime sambil mengiterasi inventaris dinamis.",
       lessonsLearned:
-        "Spesifikasi komponen yang siap-kode mempercepat delivery frontend secara signifikan.",
+        "Spesifikasi komponen siap implementasi mempercepat kerja frontend.",
       impact: [
-        { label: "Uptime", value: "Zero critical downtime" },
-        { label: "Duration", value: "6 Months contract" },
+        { label: "Uptime", value: "Tanpa downtime kritis" },
+        { label: "Duration", value: "Kontrak 6 bulan" },
       ],
       duration: "Mar 2022 - Aug 2022",
       team: { size: 3, role: "Web Developer Intern" },
@@ -1033,7 +1226,7 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "PPOB & Counter Owners",
       role: "Lead Developer & UI/UX Designer",
       status: "Live",
-      order: 7,
+      order: 8,
       featured: true,
       overview: {
         title: "Project Overview",
@@ -1073,7 +1266,7 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
           layout: "grid",
           items: [
             {
-              label: "Smart OCR & Parser Engine",
+              label: "OCR & Parser Engine",
               badge: "Phase 1",
               value:
                 "• Google ML Kit OCR.\n• Auto-parser nominal/penerima.\n• Editable struk sebelum cetak.",
@@ -1108,6 +1301,88 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
 ];
 
 const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
+  "digiproc-hydro": {
+    industry: "Energy / Procurement",
+    platform: "Web",
+    discipline: "Frontend",
+    client: "Pertamina Patra Niaga",
+    status: "Completed",
+    overview: {
+      title: "Project Overview",
+      description:
+        "HYROC (DigiProc Hydro) is an enterprise hydrocarbon e-procurement platform for PT Pertamina Patra Niaga (Gasoline, Avtur, HSD, LPG), delivered through PT Tarung Bersama Teknologi. Primary contribution: core Tender Opening, Invitation, Offer, Tender Evaluation, Improvement & Clarification, Negotiation modules, a shared offer-domain kernel, and menu-driven dynamic RBAC.",
+    },
+    problem:
+      "Non-crude procurement spans internal committees (OIDC IDAMAN) and external partners (credential login + MFA) with multi-variant pricing rules, two-way clarification, and timed negotiation that must stay consistent across modules without circular dependencies.",
+    research:
+      "Mapped the end-to-end cycle: public portal and partner onboarding, tender preparation, opening/HPS/freight/invitation/offer, evaluation with clarification/improvement, buyer–supplier negotiation, then awarding plus master data/admin.",
+    constraints:
+      "React 19 + CRA/CRACO, multi-base runtime API config, multi-bidder data isolation, ESLint page boundaries, and enterprise security (OIDC, MFA, CSP/HSTS, Jenkins SAST/SCA/DAST).",
+    solution:
+      "Shipped end-to-end procurement UI, extracted a shared offer-domain kernel, built a real-time negotiation room (Gasoline dual-line, LPG multi-ratio, chat, financial-impact ranking), and migrated authorization to dynamic menu-based RBAC.",
+    engineeringDecision:
+      "Shared domain under src/shared/offer-domain/ with no-restricted-imports; te-bridge adapter for Improvement & Clarification; PermissionContext + ProtectedRoute + <Can>; Jest-covered alphaDecimal/lineBatch/awardingCandidates; API config via window.__APP_CONFIG__ at container start.",
+    responsibilities:
+      "Frontend engineering for core procurement modules, shared domain + unit tests, RBAC & Menu Management, dashboard/auth polish, and Excel/PDF/DOCX exports for evaluation and negotiation.",
+    challenges:
+      "Keeping business rules consistent across 4+ modules, isolating multi-bidder payloads (camelCase/PascalCase), 2-decimal Alpha precision with English word readouts, and dual-line negotiation batching with transient-error retries.",
+    lessonsLearned:
+      "A domain kernel plus lint boundaries prevents duplication and circular imports more effectively than letting pages import each other in a large enterprise app.",
+    impact: [
+      { label: "Core Modules", value: "6 procurement workflows" },
+      { label: "AuthZ", value: "3-layer dynamic RBAC" },
+      { label: "Tests", value: "Jest domain + Playwright RBAC" },
+    ],
+    duration: "Jun 2026 - Dec 5, 2026",
+    team: { size: 4, role: "Frontend Developer" },
+    sections: [
+      {
+        id: "key-modules",
+        title: "Frontend Modules",
+        type: "list",
+        layout: "grid",
+        items: [
+          {
+            label: "Tender Opening & Invitation",
+            value:
+              "Committee pre-offer setup (Proposal Validity, Request HPS, DMUT invites, freight) and Accept/Decline invitation portal for Registered Suppliers.",
+          },
+          {
+            label: "Offer & Evaluation",
+            value:
+              "Multi-variant Alpha input (Dyed/Undyed, FOB Origin, LPG cargo ratio), counter-terms, isolated multi-bidder evaluation, Agree & Lock clarification, and lock gates before negotiation selection.",
+          },
+          {
+            label: "Negotiation & Foundation",
+            value:
+              "Timed buyer/supplier price room, dual-line batching, floating chat, financial-impact ranking, shared offer-domain kernel, and Menu Management RBAC.",
+          },
+        ],
+      },
+      {
+        id: "tech-architecture",
+        title: "Frontend Architecture",
+        type: "grid",
+        layout: "grid",
+        items: [
+          {
+            label: "Core Stack",
+            value: "React 19, CRA + CRACO, Redux Toolkit, and React Router v7.",
+          },
+          {
+            label: "Domain & AuthZ",
+            value:
+              "shared/offer-domain, PermissionContext / <Can>, and OIDC IDAMAN + MFA.",
+          },
+          {
+            label: "Quality & Delivery",
+            value:
+              "Jest + Playwright RBAC, Docker / Nginx / Azure, and Jenkins SAST·SCA·DAST.",
+          },
+        ],
+      },
+    ],
+  },
   arcore: {
     industry: "Mining / Offshore",
     platform: "Web",
@@ -1140,7 +1415,7 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
       { label: "Stack", value: "Next.js + Redux Toolkit" },
     ],
     duration: "Jan 2026 - Apr 2026",
-    team: { size: 4, role: "Frontend Engineer" },
+    team: { size: 4, role: "Frontend Developer" },
     sections: [
       {
         id: "key-modules",
@@ -1270,33 +1545,33 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     industry: "Education",
     platform: "Web",
     discipline: "Full-stack",
-    status: "Completed",
+    status: "Live",
     overview: {
       title: "Executive Summary",
       description:
-        "Sadulas is an integrated school information system with a public portal and admin dashboard for content, correspondence, and student records. The platform was later extended with E-Absensi for offline-first digital attendance.",
+        "Sadulas is a Laravel + Inertia + React school platform with a public site, CMS, correspondence, student master data, integrated Absensi, and SPJ/Ekskul Report (wizard, attendance index, DOCX).",
     },
     problem:
-      "School staff managed website content, correspondence, and student records through disconnected manual processes, making retrieval slow and error-prone.",
+      "Schools need a reusable SIS with integrated attendance and ekskul SPJ reporting in one codebase.",
     research:
-      "Requirement-gathering sessions with administration staff and teachers, followed by workflow mapping for incoming and outgoing correspondence and student archives.",
+      "Ported SIS needs into a multi-module architecture; mapped admin/TU/teacher/coach roles and the SPJ ekskul flow (journal, attendance index, documentation, DOCX).",
     constraints:
-      "PHP and CodeIgniter 4, shared hosting, a CMS usable without developer assistance, and a short delivery timeline.",
+      "One Laravel codebase with Absensi & SPJ built in; shared hosting / Hostinger deploy.",
     solution:
-      "A public portal and admin CMS with integrated correspondence and student-record modules in one dashboard.",
+      "Rebuilt Sadulas on Laravel + Inertia + React: core SIS, integrated Absensi, and SPJ Ekskul Report (wizard + DOCX) in one product.",
     engineeringDecision:
-      "A CodeIgniter 4 MVC architecture with separate relational schemas per module for scalability and a straightforward audit trail.",
+      "Inertia + React for modern admin UX; Absensi & SPJ as product modules; MySQL as the source of truth per install.",
     responsibilities:
-      "Architecture, database design, admin CRUD, authentication, technical SEO, quality assurance, and production deployment.",
+      "Platform architecture, core feature port, Absensi & SPJ modules, auth/RBAC, design system, and deploy pipeline.",
     challenges:
-      "Unifying different administrative workflows without increasing the learning burden for non-technical staff.",
+      "Unifying CMS, attendance, and ekskul SPJ in one stack without overloading non-technical staff UX.",
     lessonsLearned:
-      "A simple admin experience creates more value than complex features for daily operational users.",
+      "A modular codebase scales better for multi-school installs than per-client forks.",
     impact: [
-      { label: "Workflow", value: "Digitized records" },
-      { label: "Operations", value: "One staff dashboard" },
+      { label: "Platform", value: "One multi-module SIS" },
+      { label: "New", value: "SPJ Ekskul Report + DOCX" },
     ],
-    duration: "Dec 2025 - Jan 2026",
+    duration: "Dec 2025 - Ongoing",
     team: { size: 1, role: "Solo Full-stack Developer" },
     sections: [
       {
@@ -1306,43 +1581,39 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
         layout: "grid",
         items: [
           {
-            label: "Public Portal",
-            value: "School profile, facilities, news, and public information.",
+            label: "Portal & CMS",
+            value: "Public site, pages, articles, profile, auth/roles, and admin dashboard.",
           },
           {
-            label: "Admin CMS",
-            value: "A central dashboard for managing content without code changes.",
+            label: "Letters & Klapper",
+            value: "Incoming/outgoing correspondence and student master data in one admin shell.",
           },
           {
-            label: "Correspondence",
-            value: "Tracking and archiving for incoming and outgoing letters.",
+            label: "Attendance",
+            value:
+              "Daily H/S/I/A input, lock controls, class-scoped access, and PDF export in an integrated module.",
           },
           {
-            label: "Student Records",
-            value: "Searchable and scalable student master-data archives.",
+            label: "SPJ / Ekskul Report",
+            value:
+              "SPJ wizard (metadata, journal, attendance index, documentation), lock, trash, activity log, and DOCX export.",
           },
         ],
       },
       {
-        id: "workflow",
-        title: "Development Workflow",
-        type: "timeline",
-        layout: "timeline",
+        id: "tech-architecture",
+        title: "Architecture",
+        type: "grid",
+        layout: "grid",
         items: [
           {
-            label: "Architecture & Database",
-            badge: "Planning",
-            value: "Requirements analysis, relational schema design, and MVC setup.",
+            label: "Stack",
+            value: "Laravel + Inertia, React + Tailwind + Vite, and MySQL.",
           },
           {
-            label: "Core Engineering",
-            badge: "Development",
-            value: "Admin dashboard, CRUD modules, validation, and authentication.",
-          },
-          {
-            label: "Security & Deployment",
-            badge: "Release",
-            value: "Security hardening, responsive QA, technical SEO, and deployment.",
+            label: "Modular product",
+            value:
+              "Core SIS + Absensi + SPJ; modular per school install; Hostinger / shared hosting deploy.",
           },
         ],
       },
@@ -1356,7 +1627,7 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     overview: {
       title: "Project Overview",
       description:
-        "A corporate website transformation aligning Solvera.id's digital identity with its position as a global technology partner through UI auditing, a new visual language, and clearer information architecture.",
+        "Heuristic audit of the legacy solvera.id UI, component and responsive-grid revamp, Figma style guide, and handoff to an external dev team (Oct–Dec 2025).",
     },
     problem:
       "The corporate website felt dated, visually inconsistent, and made core services difficult to navigate.",
@@ -1375,8 +1646,8 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     lessonsLearned:
       "Clear handoff documentation reduces implementation friction more effectively than mockups alone.",
     impact: [
-      { label: "Identity", value: "Modern corporate UI" },
-      { label: "Handoff", value: "Documented design system" },
+      { label: "Identity", value: "Refreshed corporate UI components" },
+      { label: "Handoff", value: "Documented Figma style guide" },
     ],
     duration: "Oct 2025 - Dec 2025",
     sections: [
@@ -1420,7 +1691,7 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     research:
       "Requirements gathering with the Product Owner and Business Analyst, followed by concept validation through high-fidelity prototypes.",
     constraints:
-      "A mobile-first ecosystem, a scalable design system, and handoff across multiple developers.",
+      "A mobile-first ecosystem, a reusable design system, and handoff across multiple developers.",
     solution:
       "A reusable design system and prototypes for team creation and invitations, extended to a supporting web landing page.",
     engineeringDecision:
@@ -1430,10 +1701,10 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     challenges:
       "Maintaining visual consistency throughout a long product iteration cycle.",
     lessonsLearned:
-      "Refactoring the design system early substantially reduces iteration costs during scale-up.",
+      "Refactoring the design system early reduces iteration cost during later product work.",
     impact: [
       { label: "Usability", value: "25% better task completion" },
-      { label: "System", value: "Scalable design system" },
+      { label: "System", value: "Reusable Figma design system" },
     ],
     duration: "Sep 2022 - Oct 2024",
     sections: [
@@ -1470,7 +1741,7 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     overview: {
       title: "Project Context",
       description:
-        "A web-based self-service kiosk that replaces manual ordering, reduces physical queues, and synchronizes ingredient stock in real time.",
+        "A browser-based self-service kiosk (PHP/CodeIgniter 3) for menu, AJAX cart, order tracking, and stock sync.",
     },
     problem:
       "Physical queues and manual stock tracking slowed down café service.",
@@ -1487,8 +1758,8 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     lessonsLearned:
       "Improving the ordering flow created more immediate value than rewriting the technology stack.",
     impact: [
-      { label: "Queue", value: "Reduced waiting time" },
-      { label: "Stock", value: "Real-time synchronization" },
+      { label: "Ordering", value: "Self-service kiosk (browser)" },
+      { label: "Stock", value: "Real-time stock sync" },
     ],
     duration: "4 Months",
     sections: [
@@ -1522,7 +1793,7 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     overview: {
       title: "Project Overview",
       description:
-        "A scalable digital catalog for a local fashion brand, focused on dynamic inventory, complex filtering, and reliable frontend API integration.",
+        "PHP/CodeIgniter catalog backend for dynamic inventory, product filters, and frontend API integration (six-month contract).",
     },
     problem:
       "The product catalog grew without an efficient backend foundation for filtering and inventory.",
@@ -1536,7 +1807,7 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     responsibilities: "Backend architecture, design synchronization, monitoring, and patches.",
     challenges: "Maintaining uptime while iterating on dynamic inventory.",
     lessonsLearned:
-      "Implementation-ready component specifications significantly accelerate frontend delivery.",
+      "Implementation-ready component specs speed up frontend delivery.",
     impact: [
       { label: "Uptime", value: "Zero critical downtime" },
       { label: "Duration", value: "6-month contract" },
@@ -1625,6 +1896,36 @@ const STATUS_ID: Record<string, string> = {
   Archived: "Diarsipkan",
   "In Progress": "Berjalan",
 };
+
+const TRACK_SEED: Record<
+  string,
+  { tracks: ProjectTrack[]; canonicalTrack: ProjectTrack }
+> = {
+  "solvera-revamp": { tracks: ["design"], canonicalTrack: "design" },
+  "sialam-app": { tracks: ["design"], canonicalTrack: "design" },
+  "digiproc-hydro": { tracks: ["engineering"], canonicalTrack: "engineering" },
+  arcore: { tracks: ["engineering"], canonicalTrack: "engineering" },
+  sadulas: { tracks: ["engineering"], canonicalTrack: "engineering" },
+  "e-absensi": { tracks: ["engineering"], canonicalTrack: "engineering" },
+  "omhut-parkopi": { tracks: ["engineering"], canonicalTrack: "engineering" },
+  "crooked-indonesia": {
+    tracks: ["engineering"],
+    canonicalTrack: "engineering",
+  },
+  "konter-print-helper": {
+    tracks: ["engineering"],
+    canonicalTrack: "engineering",
+  },
+};
+
+for (const project of PROJECTS_DATA) {
+  const mapped = TRACK_SEED[project.id];
+  if (mapped) {
+    project.data.tracks = mapped.tracks;
+    project.data.canonicalTrack = mapped.canonicalTrack;
+    project.data.slug = project.id;
+  }
+}
 
 for (const project of PROJECTS_DATA) {
   const data = project.data;

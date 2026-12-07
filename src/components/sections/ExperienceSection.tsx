@@ -36,12 +36,12 @@ export default function ExperienceSection({ experience }: Props) {
             }}
             className="surface p-5 md:p-6 flex flex-col md:flex-row gap-4 md:gap-5"
           >
-            <div className="p-2.5 bg-muted rounded-xl h-fit shrink-0">
+            <div className="p-2.5 bg-muted rounded-[var(--radius-sharp)] h-fit shrink-0">
               <Briefcase className="w-4 h-4 text-muted-foreground" aria-hidden />
             </div>
             <div className="flex-1 space-y-2 min-w-0">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                <h3 className="font-semibold text-lg leading-snug">
+                <h3 className="font-display text-lg tracking-[-0.02em] leading-snug">
                   {exp.company}
                 </h3>
                 <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -49,7 +49,7 @@ export default function ExperienceSection({ experience }: Props) {
                   {exp.period}
                 </span>
               </div>
-              <p className="text-sm font-medium text-primary">{exp.role}</p>
+              <p className="text-sm font-medium text-foreground">{exp.role}</p>
               <p className="text-sm text-muted-foreground leading-relaxed max-w-[65ch]">
                 {exp.description}
               </p>

@@ -43,7 +43,7 @@ export default function ThemeToggle() {
     };
   }, [isOpen]);
 
-  if (!mounted) return <div className="h-10 w-10" aria-hidden />;
+  if (!mounted) return <div className="h-11 w-11" aria-hidden />;
 
   const options = [
     { id: "light", label: t("themeLight"), icon: Sun },
@@ -56,7 +56,7 @@ export default function ThemeToggle() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius)] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         aria-label={t("toggleTheme")}
         aria-expanded={isOpen}
         aria-haspopup="listbox"
@@ -81,7 +81,7 @@ export default function ThemeToggle() {
               reduceMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.98 }
             }
             transition={{ duration: reduceMotion ? 0.01 : 0.15 }}
-            className="absolute right-0 top-full z-[100] mt-2 min-w-[10rem] overflow-hidden rounded-xl border border-border bg-card p-1 shadow-md"
+            className="absolute right-0 top-full z-[100] mt-2 min-w-[10rem] overflow-hidden rounded-[var(--radius)] bg-card p-1"
           >
             {options.map((opt) => (
               <button
@@ -93,7 +93,7 @@ export default function ThemeToggle() {
                   setTheme(opt.id);
                   setIsOpen(false);
                 }}
-                className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors hover:bg-muted ${
+                className={`flex w-full items-center justify-between gap-3 rounded-[var(--radius-sharp)] px-3 py-2.5 text-left text-sm font-medium transition-colors hover:bg-muted ${
                   theme === opt.id
                     ? "text-foreground"
                     : "text-muted-foreground"

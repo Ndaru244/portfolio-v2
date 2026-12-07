@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    ".cursor/**",
+    "graphify-out/**",
+    "security_rules_test_firestore/**",
+    "src/app/admin/**",
+    "src/.admin-temp/**",
   ]),
 ]);
 

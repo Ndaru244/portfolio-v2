@@ -2,25 +2,27 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
-        <title>Ndaru L Santosa — Web Developer</title>
+        <title>Ndaru L Santosa — Software Engineer</title>
         <style>
-            @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+            @import url("https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap");
 
             :root {
-                --ink: #0f172a;
-                --ink-soft: #1e293b;
-                --accent: #60a5fa;
-                --accent-strong: #2563eb;
-                --sidebar-text: #cbd5e1;
-                --sidebar-muted: #94a3b8;
-                --sidebar-line: #334155;
-                --text: #334155;
-                --text-soft: #475569;
-                --muted: #64748b;
-                --line: #e2e8f0;
-                --card: #f8fafc;
-                --tag-bg: rgba(96, 165, 250, 0.12);
-                --tag-border: rgba(96, 165, 250, 0.2);
+                --ink: #1f2b4d;
+                --ink-soft: #1f2b4d;
+                --accent: #0f766e;
+                --accent-strong: #0f766e;
+                --sidebar-text: #ffffff;
+                --sidebar-muted: #a8adb8;
+                --sidebar-line: rgba(255, 255, 255, 0.15);
+                --text: #1f2b4d;
+                --text-soft: #646b81;
+                --muted: #646b81;
+                --line: #e4e2dc;
+                --card: #f4f4f2;
+                --tag-bg: rgba(15, 118, 110, 0.12);
+                --tag-border: rgba(15, 118, 110, 0.22);
+                --radius: 0.25rem;
+                --radius-sharp: 0.25rem;
             }
 
             @page {
@@ -41,11 +43,7 @@
             }
 
             body {
-                font-family:
-                    "Plus Jakarta Sans",
-                    -apple-system,
-                    BlinkMacSystemFont,
-                    sans-serif;
+                font-family: "Libre Franklin", system-ui, sans-serif;
                 color: var(--text);
                 font-size: 8.5pt;
                 line-height: 1.45;
@@ -71,6 +69,7 @@
                 display: flex;
                 flex-direction: column;
                 gap: 12px;
+                border-right: 3px solid var(--accent-strong);
             }
 
             .profile {
@@ -80,27 +79,28 @@
             .avatar {
                 width: 60px;
                 height: 60px;
-                border-radius: 50%;
+                border-radius: var(--radius-sharp);
                 object-fit: cover;
-                border: 2px solid var(--sidebar-line);
+                border: 1px solid var(--sidebar-line);
                 margin-bottom: 8px;
-                background: var(--ink-soft);
+                background: #161f38;
             }
 
             .profile-name {
+                font-family: "Source Serif 4", Georgia, serif;
                 font-size: 13.5pt;
-                font-weight: 800;
-                color: #f8fafc;
-                letter-spacing: -0.5px;
+                font-weight: 600;
+                color: #ffffff;
+                letter-spacing: -0.02em;
                 line-height: 1.15;
             }
 
             .profile-role {
                 font-size: 7.5pt;
-                font-weight: 600;
-                color: var(--accent);
+                font-weight: 500;
+                color: #2dd4bf;
                 text-transform: uppercase;
-                letter-spacing: 1.5px;
+                letter-spacing: 0.08em;
                 margin-top: 3px;
             }
 
@@ -118,10 +118,10 @@
 
             .sidebar-title {
                 font-size: 7.5pt;
-                font-weight: 700;
-                color: #f8fafc;
+                font-weight: 500;
+                color: #ffffff;
                 text-transform: uppercase;
-                letter-spacing: 2px;
+                letter-spacing: 0.08em;
                 padding-bottom: 4px;
                 border-bottom: 1px solid var(--sidebar-line);
             }
@@ -134,11 +134,11 @@
 
             .contact-item strong {
                 display: block;
-                color: #e2e8f0;
+                color: #ffffff;
                 font-size: 7pt;
-                font-weight: 600;
+                font-weight: 500;
                 text-transform: uppercase;
-                letter-spacing: 0.5px;
+                letter-spacing: 0.08em;
                 margin-bottom: 1px;
             }
 
@@ -148,8 +148,8 @@
             }
 
             .edu-school {
-                font-weight: 700;
-                color: #e2e8f0;
+                font-weight: 600;
+                color: #ffffff;
                 font-size: 8.5pt;
             }
 
@@ -161,21 +161,21 @@
 
             .edu-gpa {
                 font-size: 7.5pt;
-                color: var(--accent);
-                font-weight: 600;
+                color: #2dd4bf;
+                font-weight: 500;
                 margin-top: 2px;
             }
 
             .skill-tag {
                 display: inline-block;
                 background: var(--tag-bg);
-                color: var(--accent);
+                color: #99f6e4;
                 font-size: 7pt;
-                font-weight: 600;
+                font-weight: 500;
                 padding: 2px 6px;
-                border-radius: 3px;
+                border-radius: var(--radius-sharp);
                 margin: 0 3px 3px 0;
-                border: 1px solid var(--tag-border);
+                border: none;
             }
 
             .skill-group {
@@ -184,10 +184,10 @@
 
             .skill-group-label {
                 font-size: 7pt;
-                font-weight: 700;
-                color: #64748b;
+                font-weight: 500;
+                color: var(--sidebar-muted);
                 text-transform: uppercase;
-                letter-spacing: 1px;
+                letter-spacing: 0.08em;
                 margin-bottom: 3px;
                 margin-top: 5px;
             }
@@ -205,24 +205,27 @@
             }
 
             .main-header {
-                border-bottom: 2px solid var(--ink);
+                border-bottom: 1px solid var(--line);
+                border-left: 3px solid var(--accent-strong);
                 padding-bottom: 8px;
+                padding-left: 10px;
             }
 
             .main-name {
+                font-family: "Source Serif 4", Georgia, serif;
                 font-size: 21pt;
-                font-weight: 800;
+                font-weight: 600;
                 color: var(--ink);
-                letter-spacing: -1px;
+                letter-spacing: -0.026em;
                 line-height: 1.1;
             }
 
             .main-role {
                 font-size: 9pt;
-                font-weight: 600;
+                font-weight: 500;
                 color: var(--accent-strong);
                 text-transform: uppercase;
-                letter-spacing: 1.5px;
+                letter-spacing: 0.08em;
                 margin-top: 3px;
             }
 
@@ -239,19 +242,19 @@
                 background: var(--ink);
                 color: #fff;
                 font-size: 7.5pt;
-                font-weight: 600;
-                padding: 4px 10px;
-                border-radius: 20px;
+                font-weight: 500;
+                padding: 5px 10px;
+                border-radius: var(--radius-sharp);
                 text-decoration: none;
                 margin-top: 6px;
             }
 
             .section-title {
-                font-size: 10pt;
-                font-weight: 800;
-                color: var(--ink);
+                font-size: 8pt;
+                font-weight: 500;
+                color: var(--muted);
                 text-transform: uppercase;
-                letter-spacing: 2px;
+                letter-spacing: 0.08em;
                 display: flex;
                 align-items: center;
                 gap: 6px;
@@ -286,9 +289,9 @@
             }
 
             .item-company {
-                font-weight: 700;
+                font-weight: 600;
                 font-size: 9.5pt;
-                color: var(--ink-soft);
+                color: var(--ink);
             }
 
             .item-date {
@@ -302,7 +305,7 @@
 
             .item-role {
                 font-size: 8.5pt;
-                font-weight: 600;
+                font-weight: 500;
                 color: var(--accent-strong);
             }
 
@@ -327,8 +330,8 @@
 
             .project-card {
                 background: var(--card);
-                border: 1px solid var(--line);
-                border-radius: 5px;
+                border: none;
+                border-radius: var(--radius-sharp);
                 padding: 9px;
                 display: flex;
                 flex-direction: column;
@@ -336,9 +339,9 @@
             }
 
             .project-title {
-                font-weight: 700;
+                font-weight: 600;
                 font-size: 9pt;
-                color: var(--ink-soft);
+                color: var(--ink);
             }
 
             .project-meta {
@@ -362,11 +365,12 @@
 
             .project-tag {
                 font-size: 6.5pt;
-                background: var(--line);
-                color: var(--text-soft);
+                background: rgba(15, 118, 110, 0.1);
+                color: var(--accent-strong);
                 padding: 1px 5px;
-                border-radius: 3px;
+                border-radius: var(--radius-sharp);
                 font-weight: 500;
+                border: none;
             }
 
             .divider {
@@ -387,19 +391,19 @@
             .print-btn {
                 appearance: none;
                 border: 0;
-                border-radius: 999px;
-                background: #0f172a;
+                border-radius: var(--radius-sharp);
+                background: var(--ink);
                 color: #fff;
-                font: 600 12px/1 "Plus Jakarta Sans", sans-serif;
+                font: 500 12px/1 "Libre Franklin", system-ui, sans-serif;
                 padding: 10px 14px;
+                min-height: 44px;
                 cursor: pointer;
-                box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
             }
 
             .print-btn.secondary {
                 background: #fff;
-                color: #0f172a;
-                border: 1px solid #e2e8f0;
+                color: var(--ink);
+                border: 1px solid var(--line);
             }
 
             @media print {
@@ -489,6 +493,7 @@
                         <span class="skill-tag">Redux Toolkit</span>
                         <span class="skill-tag">HTML/CSS</span>
                         <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">Laravel</span>
                         <span class="skill-tag">CodeIgniter</span>
                         <span class="skill-tag">MySQL</span>
                     </div>
@@ -504,14 +509,14 @@
                 <div class="main-header">
                     <div class="main-name">Ndaru L Santosa</div>
                     <div class="main-role">
-                        Software Engineer &amp; Web Developer
+                        Software Engineer
                     </div>
                 </div>
 
                 <div class="bio">
-                    Frontend engineer with experience building web UIs for
-                    enterprise operations and school information systems using
-                    Next.js, React, and TypeScript.
+                    Software engineer shipping production web UIs — Next.js,
+                    React, and TypeScript for enterprise ops, plus Laravel
+                    and PHP when the stack calls for school systems.
                     <a
                         href="https://ndaru-portfolio.web.app/"
                         class="portfolio-pill"
@@ -528,17 +533,19 @@
                             <span class="item-company"
                                 >PT Tarung Bersama Teknologi</span
                             >
-                            <span class="item-date">Jan 2026 — Apr 2026</span>
+                            <span class="item-date">Jan 2026 — Dec 5, 2026</span>
                         </div>
                         <div class="item-role">
-                            Frontend Engineer
+                            Frontend Developer
                             <span class="tag">&bull; Full-time</span>
                         </div>
                         <p class="item-desc">
                             At PT Tarung Bersama Teknologi (IT
-                            vendor/consultant), built ArCore UI for client
-                            Arsari Tambang (Next.js/React): offshore reporting,
-                            production cost, and equipment timesheets.
+                            vendor/consultant): built core DigiProc Hydro
+                            (HYROC) e-procurement modules for Pertamina Patra
+                            Niaga (tender opening through negotiation, shared
+                            offer-domain kernel, dynamic RBAC); earlier
+                            delivered ArCore UI for Arsari Tambang.
                         </p>
                     </div>
 
@@ -554,10 +561,10 @@
                             <span class="tag">&bull; Contract</span>
                         </div>
                         <p class="item-desc">
-                            Built Sadulas school information system, then
-                            extended it with E-Absensi (Jan–Feb 2026):
-                            offline-first attendance, RBAC, and printable PDF
-                            reports (Firebase, Vanilla JS).
+                            Built Sadulas (Laravel + Inertia + React) with
+                            integrated Absensi and SPJ/Ekskul Report; also
+                            shipped E-Absensi with offline-first attendance,
+                            RBAC, and printable PDF reports.
                         </p>
                     </div>
 
@@ -621,16 +628,38 @@
                     <div class="section-title">Selected Projects</div>
                     <div class="projects-grid">
                         <div class="project-card">
-                            <div class="project-title">ArCore</div>
+                            <div class="project-title">HYROC</div>
                             <div class="project-meta">
-                                Arsari Tambang &bull; Web &bull; Frontend
+                                Pertamina Patra Niaga &bull; Web &bull;
+                                Jun 2026 – Dec 5, 2026
                             </div>
                             <p class="project-desc">
-                                Client project for Arsari Tambang via PT
-                                Tarung Bersama Teknologi (vendor). Frontend
-                                modules: Data Offshore (LKH, LKS, LPS),
-                                production cost, and equipment timesheets.
-                                Next.js, React, TypeScript.
+                                Enterprise hydrocarbon e-procurement for
+                                internal committees and external suppliers.
+                                Owned 6 core workflows (opening → offer →
+                                evaluation → negotiation) plus a shared
+                                offer-domain kernel and 3-layer menu RBAC.
+                            </p>
+                            <div class="project-tags">
+                                <span class="project-tag">React</span>
+                                <span class="project-tag">Redux Toolkit</span>
+                                <span class="project-tag">React Router</span>
+                                <span class="project-tag">Jest</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-title">ArCore</div>
+                            <div class="project-meta">
+                                Arsari Tambang &bull; Web &bull;
+                                Jan 2026 – Apr 2026
+                            </div>
+                            <p class="project-desc">
+                                Operations UI for mining/offshore field teams
+                                via PT Tarung. Built Data Offshore, Production
+                                &amp; Cost, and Timesheet &amp; Equipment
+                                modules with shared table/form patterns and
+                                Redux Toolkit state.
                             </p>
                             <div class="project-tags">
                                 <span class="project-tag">Next.js</span>
@@ -643,13 +672,14 @@
                         <div class="project-card">
                             <div class="project-title">E-Absensi</div>
                             <div class="project-meta">
-                                SDN Sunter Agung 12 PG &bull; Sadulas extension
-                                &bull; Jan–Feb 2026
+                                SDN Sunter Agung 12 PG &bull; Web &bull;
+                                Jan 2026 – Feb 2026
                             </div>
                             <p class="project-desc">
-                                Extended Sadulas with offline-first student
-                                attendance, RBAC, and print-ready PDF reports
-                                (Firebase, Vanilla JS).
+                                School attendance that must survive unstable
+                                networks. Extended Sadulas with offline-first
+                                sync (queue + DLQ), class-scoped RBAC, and
+                                print-ready daily/monthly PDF reports.
                             </p>
                             <div class="project-tags">
                                 <span class="project-tag">Firebase</span>

@@ -31,11 +31,11 @@ export default function CertificatesSection({ certificates }: Props) {
             }}
             className="surface p-5 flex gap-4 items-start"
           >
-            <div className="p-2.5 rounded-xl bg-muted shrink-0">
+            <div className="p-2.5 rounded-[var(--radius-sharp)] bg-muted shrink-0">
               <Award className="w-4 h-4 text-muted-foreground" aria-hidden />
             </div>
             <div className="space-y-1.5 flex-1 min-w-0">
-              <h3 className="font-semibold leading-snug">{cert.title}</h3>
+              <h3 className="font-medium leading-snug">{cert.title}</h3>
               <p className="text-sm text-muted-foreground">
                 {cert.issuer} · {cert.date}
               </p>

@@ -16,6 +16,54 @@
     "cleanUrls": true,
     "trailingSlash": false,
     "errorPage": "/404.html",
+    "redirects": [
+      {
+        "source": "/project/solvera-revamp",
+        "destination": "/design/solvera-revamp",
+        "type": 301
+      },
+      {
+        "source": "/project/sialam-app",
+        "destination": "/design/sialam-app",
+        "type": 301
+      },
+      {
+        "source": "/project/digiproc-hydro",
+        "destination": "/engineering/digiproc-hydro",
+        "type": 301
+      },
+      {
+        "source": "/project/arcore",
+        "destination": "/engineering/arcore",
+        "type": 301
+      },
+      {
+        "source": "/project/sadulas",
+        "destination": "/engineering/sadulas",
+        "type": 301
+      },
+      {
+        "source": "/project/e-absensi",
+        "destination": "/engineering/e-absensi",
+        "type": 301
+      },
+      {
+        "source": "/project/omhut-parkopi",
+        "destination": "/engineering/omhut-parkopi",
+        "type": 301
+      },
+      {
+        "source": "/project/crooked-indonesia",
+        "destination": "/engineering/crooked-indonesia",
+        "type": 301
+      },
+      {
+        "source": "/project/konter-print-helper",
+        "destination": "/engineering/konter-print-helper",
+        "type": 301
+      }
+    ],
+
     "headers": [
       {
         "source": "**",

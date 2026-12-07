@@ -7,18 +7,18 @@ type ButtonVariant = "primary" | "secondary" | "ghost" | "icon";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-foreground text-background font-semibold hover:opacity-90 active:opacity-80 shadow-sm",
+    "bg-primary text-primary-foreground font-medium hover:opacity-90 active:opacity-80",
   secondary:
-    "border border-border bg-transparent text-foreground font-semibold hover:bg-muted active:bg-muted/80",
+    "border border-border bg-transparent text-foreground font-medium hover:bg-muted active:bg-muted/80",
   ghost:
-    "bg-transparent text-muted-foreground font-semibold hover:text-foreground hover:bg-muted active:bg-muted/80",
+    "bg-transparent text-muted-foreground font-medium hover:text-foreground hover:bg-muted active:bg-muted/80",
   icon:
-    "h-10 w-10 p-0 text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted/80 rounded-full",
+    "h-11 w-11 p-0 text-muted-foreground hover:bg-muted hover:text-foreground active:bg-muted/80 rounded-[var(--radius)]",
 };
 
 const sizeClasses = {
-  sm: "px-3.5 py-2 text-xs gap-1.5 min-h-9",
-  md: "px-5 py-2.5 text-sm gap-2 min-h-10",
+  sm: "px-3.5 py-2 text-xs gap-1.5 min-h-11",
+  md: "px-5 py-2.5 text-sm gap-2 min-h-11",
   lg: "px-6 py-3 text-sm gap-2 min-h-11",
 };
 
@@ -49,7 +49,8 @@ export const Button = forwardRef<
   ref,
 ) {
   const classes = cn(
-    "inline-flex items-center justify-center rounded-full transition-colors duration-200",
+    "inline-flex items-center justify-center rounded-[var(--radius)] transition-[transform,opacity,colors] duration-200",
+    "hover:-translate-y-0.5 active:translate-y-0",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     "disabled:pointer-events-none disabled:opacity-50",
     variant !== "icon" && sizeClasses[size],

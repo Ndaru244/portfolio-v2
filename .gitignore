@@ -1,6 +1,6 @@
-# 1. DEPENDENCIES
-/node_modules
-/.pnp
+# Dependencies
+node_modules/
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -8,52 +8,61 @@
 !.yarn/releases
 !.yarn/versions
 
-# 2. NEXT.JS BUILD & OUTPUT
-/.next/
-/out/
-/build
-next-env.d.ts
+# Build
+.next/
+out/
+build/
+.turbo
 *.tsbuildinfo
+next-env.d.ts
 
-# 3. FIREBASE
+# Secrets
+.env
+.env.*
+!.env.example
+/secrets/
+*.pem
+*.p12
+*.key
+*credentials*.json
+*serviceAccount*.json
+*service-account*.json
+*adminsdk*.json
+
+# Firebase local
 .firebase/
 *-debug.log
 firebase-debug.log*
 firestore-debug.log*
-/security_rules_test_firestore/node_modules/
-/security_rules_test_firestore/firestore-debug.log
-/security_rules_test_firestore/.firebase/
+ui-debug.log
 
-# 4. ENVIRONMENT / SECRETS
-.env
-.env.*
-!.env.example
-*.pem
-*credentials*.json
-*serviceAccount*.json
-*firebase-adminsdk*.json
-/secrets/
-
-# 5. OS & IDE
-.DS_Store
+# Local tooling / IDE / agent skills
+.cursor/
+.claude/
+.zcode/
+.agents/
+.playwright-mcp/
+.taste-skill/
 .vscode/
 .idea/
-.cursor
-.zcode//settings.json
-*.suo
-*.ntvs
-*.njsproj
-*.sln
-*.sw?
+.DS_Store
+Thumbs.db
+**/SKILL.md
+**/skills/
 
-# 6. MISC
-/coverage
-.vercel
-/audit-evidence/
-/graphify-out/
+# Project docs (local only)
+/docs/
 
-# 7. LOCAL-ONLY CMS (not part of public static site)
-/src/app/admin/
-/src/.admin-temp/
-.cursor
-.zcode/
+# Local-only CMS
+src/app/admin/
+src/.admin-temp/
+
+# Local artifacts
+coverage/
+.vercel/
+audit-evidence/
+graphify-out/
+*.log
+playwright-report/
+test-results/
+tmp/

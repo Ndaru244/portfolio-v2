@@ -7,6 +7,13 @@ export type SectionLayout =
   | "masonry"
   | "timeline";
 
+export type ProjectTrack = "design" | "engineering";
+
+export interface ProjectHubOrder {
+  design?: number;
+  engineering?: number;
+}
+
 export interface TechItem {
   id: string;
   name: string;
@@ -84,6 +91,11 @@ export interface Project {
   status: string;
   order: number;
   featured?: boolean;
+  tracks?: ProjectTrack[];
+  canonicalTrack?: ProjectTrack;
+  slug?: string;
+  relatedSlugs?: string[];
+  hubOrder?: ProjectHubOrder;
   overview: ProjectOverview;
   sections: ProjectSection[];
   problem?: string;

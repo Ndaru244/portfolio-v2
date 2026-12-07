@@ -42,7 +42,7 @@ export default function SkillsSection({ skills }: Props) {
               }}
               className="surface p-5 md:p-6 space-y-4"
             >
-              <h3 className="font-semibold text-base">{labels[cat]}</h3>
+              <h3 className="font-medium text-base">{labels[cat]}</h3>
               <ul className="space-y-2">
                 {items.map((skill) => (
                   <li

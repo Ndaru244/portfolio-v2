@@ -13,6 +13,8 @@ export type {
   ProjectLinks,
   ProjectTranslation,
   SectionLayout,
+  ProjectTrack,
+  ProjectHubOrder,
   Project,
 } from "./project";
 export type { SeoConfig } from "./seo";

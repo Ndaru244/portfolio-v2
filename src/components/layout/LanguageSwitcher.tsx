@@ -12,7 +12,7 @@ export default function LanguageSwitcher() {
       type="button"
       onClick={() => setLocale(locale === "en" ? "id" : "en")}
       disabled={isSwitching}
-      className="inline-flex h-10 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="inline-flex h-11 items-center gap-1.5 rounded-[var(--radius)] px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       aria-label={locale === "en" ? "Switch to Indonesian" : "Ganti ke English"}
       title={locale === "en" ? "Bahasa Indonesia" : "English"}
     >

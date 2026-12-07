@@ -1,46 +1,45 @@
 "use client";
 
+import { useEffect } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import HashRedirect from "@/components/layout/HashRedirect";
 import HeroSection from "@/components/sections/HeroSection";
+import DualTrackPreview from "@/components/sections/DualTrackPreview";
 import AboutSection from "@/components/sections/AboutSection";
-import ExperienceSection from "@/components/sections/ExperienceSection";
-import ProjectsSection from "@/components/sections/ProjectsSection";
-import SkillsSection from "@/components/sections/SkillsSection";
-import TechStackSection from "@/components/sections/TechStackSection";
-import CertificatesSection from "@/components/sections/CertificatesSection";
 import ContactSection from "@/components/sections/ContactSection";
 import Loader from "@/components/ui/Loader";
 import JsonLd from "@/components/seo/JsonLd";
 import { usePortfolioData } from "@/hooks/usePortfolioData";
 import { useLanguage } from "@/components/layout/LanguageProvider";
-import {
-  localizeCertificate,
-  localizeExperience,
-  localizeProfile,
-  localizeProject,
-} from "@/lib/i18n";
+import { localizeProfile, localizeProject } from "@/lib/i18n";
+import { filterProjectsByTrack } from "@/lib/project-routing";
 
 export default function HomeClientView() {
   const { data, loading, isRefetching } = usePortfolioData();
   const { locale, t } = useLanguage();
   const reduceMotion = useReducedMotion();
-  const showCerts = data.settings?.showCertificates !== false;
-  const showTech = data.settings?.showTechStack !== false;
   const profile = data.profile ? localizeProfile(data.profile, locale) : null;
   const projects = data.projects.map((project) =>
     localizeProject(project, locale),
   );
-  const experience = data.experience.map((item) =>
-    localizeExperience(item, locale),
-  );
-  const certificates = data.certificates.map((item) =>
-    localizeCertificate(item, locale),
-  );
+  const designProjects = filterProjectsByTrack(projects, "design").slice(0, 3);
+  const engineeringProjects = filterProjectsByTrack(
+    projects,
+    "engineering",
+  ).slice(0, 3);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.location.hash === "#experience") {
+      document.getElementById("about")?.scrollIntoView();
+    }
+  }, [profile]);
 
   return (
     <div className="min-h-screen font-sans text-foreground selection:bg-primary selection:text-primary-foreground relative overflow-x-hidden">
+      <HashRedirect />
       <a href="#main-content" className="skip-link">
         {t("skipToContent")}
       </a>
@@ -66,30 +65,20 @@ export default function HomeClientView() {
         />
       )}
 
-      <Header profile={profile} navigation={data.navigation} />
+      <Header profile={profile} />
 
       {profile && (
-        <motion.main
-          id="main-content"
-          initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{
-            duration: reduceMotion ? 0.01 : 0.5,
-            ease: [0.25, 1, 0.5, 1],
-          }}
-          className="max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 pb-12 relative z-10"
-        >
-          <div className="section-spacing">
+        <main id="main-content" className="relative z-10 pb-12">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28">
             <HeroSection profile={profile} />
+            <DualTrackPreview
+              designProjects={designProjects}
+              engineeringProjects={engineeringProjects}
+            />
+            <AboutSection profile={profile} />
+            <ContactSection profile={profile} />
           </div>
-          <ProjectsSection projects={projects} />
-          <AboutSection profile={profile} />
-          <ExperienceSection experience={experience} />
-          <SkillsSection skills={data.skills} />
-          {showCerts && <CertificatesSection certificates={certificates} />}
-          {showTech && <TechStackSection projects={projects} />}
-          <ContactSection profile={profile} />
-        </motion.main>
+        </main>
       )}
 
       <Footer profile={profile} />

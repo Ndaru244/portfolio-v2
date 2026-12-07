@@ -23,13 +23,16 @@ export default function ContactSection({ profile }: Props) {
       viewport={{ once: true }}
       transition={{ duration: reduceMotion ? 0.01 : 0.3 }}
     >
-      <div className="surface p-8 md:p-12 text-center space-y-5">
+      <div className="bg-muted rounded-[var(--radius)] p-8 md:p-12 text-center space-y-5">
         <p className="section-label">{t("contact")}</p>
-        <h2 className="section-title max-w-xl mx-auto text-3xl md:text-4xl">
+        <h2 className="section-title max-w-xl mx-auto">
           {t("contactTitle")}
         </h2>
         <p className="text-muted-foreground max-w-md mx-auto leading-relaxed">
           {t("contactDescription")}
+        </p>
+        <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+          {t("contactHybridNote")}
         </p>
         <div className="flex flex-wrap justify-center gap-3 pt-1">
           {profile.socials.email && (

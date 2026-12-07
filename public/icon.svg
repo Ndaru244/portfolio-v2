@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ndaru">
+  <rect width="64" height="64" rx="12" fill="#1f2b4d"/>
+  <path
+    fill="#ffffff"
+    d="M18.5 46V18.5h8.1L38.2 36.8V18.5H45.5V46h-8.1L25.7 27.7V46H18.5z"
+  />
+  <rect x="0" y="56" width="64" height="8" fill="#0f766e"/>
+</svg>

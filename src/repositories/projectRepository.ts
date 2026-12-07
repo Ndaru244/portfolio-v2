@@ -9,9 +9,14 @@ import {
   setDoc,
   deleteDoc,
 } from "firebase/firestore";
-import { Project } from "@/types";
+import { Project, ProjectTrack } from "@/types";
 import { PROJECTS_DATA } from "@/lib/seed-data";
 import { stripSensitiveFields } from "@/lib/sanitize-firestore";
+import {
+  filterProjectsByTrack,
+  findProjectBySlug,
+  normalizeProjectSlug,
+} from "@/lib/project-routing";
 
 function getSeedProjects(): Project[] {
   return PROJECTS_DATA.map((p) => p.data);
@@ -52,6 +57,24 @@ export async function getProjectById(id: string): Promise<Project | null> {
     console.error("Error fetching project:", error);
   }
   return getSeedProjectById(id);
+}
+
+export async function getProjectsByTrack(
+  track: ProjectTrack,
+): Promise<Project[]> {
+  const projects = await getProjects();
+  return filterProjectsByTrack(projects, track);
+}
+
+export async function getProjectBySlug(slug: string): Promise<Project | null> {
+  const target = normalizeProjectSlug(slug);
+  if (!target) return null;
+
+  const projects = await getProjects();
+  const matched = findProjectBySlug(projects, target);
+  if (matched) return matched;
+
+  return getProjectById(target);
 }
 
 export async function getProjectIds(): Promise<string[]> {

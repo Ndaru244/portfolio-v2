@@ -18,8 +18,9 @@ export const messages = {
     softwareEngineer: "Software Engineer",
     openResume: "View & save as PDF",
     cancel: "Cancel",
+    close: "Close",
     about: "About",
-    aboutTitle: "Product thinking, design craft, and engineering execution.",
+    aboutTitle: "Design decisions that survive code — and code that respects the user.",
     experience: "Experience",
     experienceTitle: "Where I've worked",
     featuredProjects: "Featured Projects",
@@ -34,13 +35,14 @@ export const messages = {
     certificates: "Certificates",
     credentials: "Credentials",
     verify: "Verify",
-    contactTitle: "Let's build something that ships.",
-    contactDescription: "Open to full-time and freelance collaboration.",
+    contactTitle: "Tell me the role. I'll match the track.",
+    contactDescription:
+      "Say which track fits — Design or Engineering. I'll reply with the matching CV and cases.",
     emailMe: "Email me",
     call: "Call",
     connect: "Connect",
     footerDescription:
-      "Open to full-time and freelance collaboration. Let's create impactful digital products together.",
+      "UI/UX Designer & Software Engineer. Open to full-time, contract, and freelance.",
     backToTop: "Back to top",
     emailUnavailable: "Email unavailable",
     phoneUnavailable: "Phone unavailable",
@@ -87,11 +89,44 @@ export const messages = {
     loadingFetch: "Fetching portfolio data...",
     loadingAssets: "Preparing assets...",
     loadingSync: "Synchronizing...",
-    notFoundTitle: "Lost in space?",
+    notFoundTitle: "Page not found",
     notFoundDescription:
-      "The page you are looking for was not found. Let's get back on track and explore the work.",
+      "That URL does not exist. Go home or pick a track to keep browsing the work.",
     backHome: "Back to home",
     goBack: "Go back",
+    explore: "Explore",
+    designHubTitle: "UI/UX Design",
+    designHubIntro:
+      "Research → prototype → system → handoff. Cases for hiring managers who need process, not just pretty screens.",
+    engineeringHubTitle: "Software Engineering",
+    engineeringHubIntro:
+      "Production web and mobile — stack, ownership, and what shipped under real constraints.",
+    aboutHubTitle: "About",
+    aboutHubIntro:
+      "One brand, two hiring paths. Design craft and engineering delivery from the same person.",
+    contactHubTitle: "Contact",
+    contactHubIntro:
+      "Say which track fits the role. I'll reply with the matching CV and relevant cases.",
+    switchToDesign: "Also designs — open Design",
+    switchToEngineering: "Also ships code — open Engineering",
+    dualTrackLabel: "Two tracks, one brand",
+    dualTrackTitle: "Pick the door that matches the role.",
+    dualTrackIntro:
+      "Design work and engineering work side by side. Same person, clear evidence for each path.",
+    designDoorIntro:
+      "Research, systems, prototypes, and handoff engineers can ship.",
+    engineeringDoorIntro:
+      "Production frontends and fullstack systems — stack, constraints, delivery notes.",
+    openDesignHub: "View Design work",
+    openEngineeringHub: "View Engineering work",
+    selectedWork: "Selected work",
+    bothTracksBadge: "Design + Engineering",
+    canonicalNote: "Case study lives on the",
+    appearsOnBoth: "Listed on both tracks",
+    process: "Process",
+    outcome: "Outcome",
+    contactHybridNote:
+      "Open to full-time, contract, and freelance. Hybrid in Kabupaten Tangerang and Jakarta.",
   },
   id: {
     contact: "Kontak",
@@ -103,8 +138,9 @@ export const messages = {
     softwareEngineer: "Software Engineer",
     openResume: "Lihat & simpan PDF",
     cancel: "Batal",
+    close: "Tutup",
     about: "Tentang",
-    aboutTitle: "Pemikiran produk, keahlian desain, dan eksekusi engineering.",
+    aboutTitle: "Keputusan desain yang bertahan di kode — dan kode yang menghormati pengguna.",
     experience: "Pengalaman",
     experienceTitle: "Tempat saya berkarya",
     featuredProjects: "Proyek Pilihan",
@@ -119,13 +155,14 @@ export const messages = {
     certificates: "Sertifikat",
     credentials: "Kredensial",
     verify: "Verifikasi",
-    contactTitle: "Mari kita bangun sesuatu yang siap diluncurkan.",
-    contactDescription: "Terbuka untuk kolaborasi full-time maupun freelance.",
+    contactTitle: "Sebut peran yang dicari. Saya cocokkan track-nya.",
+    contactDescription:
+      "Sebut track yang cocok — Design atau Engineering. Saya balas dengan CV dan case yang relevan.",
     emailMe: "Kirim email",
     call: "Telepon",
     connect: "Terhubung",
     footerDescription:
-      "Terbuka untuk kolaborasi full-time maupun freelance. Mari kita ciptakan produk digital yang berdampak bersama.",
+      "UI/UX Designer & Software Engineer. Terbuka untuk full-time, kontrak, dan freelance.",
     backToTop: "Kembali ke atas",
     emailUnavailable: "Email tidak tersedia",
     phoneUnavailable: "Telepon tidak tersedia",
@@ -172,11 +209,44 @@ export const messages = {
     loadingFetch: "Mengambil data portofolio...",
     loadingAssets: "Menyiapkan aset...",
     loadingSync: "Menyinkronkan...",
-    notFoundTitle: "Tersesat di luar angkasa?",
+    notFoundTitle: "Halaman tidak ditemukan",
     notFoundDescription:
-      "Halaman yang Anda tuju tidak ditemukan. Mari kita kembali ke jalur yang benar dan lihat karya-karya saya.",
+      "URL itu tidak ada. Kembali ke beranda atau pilih track untuk lanjut melihat karya.",
     backHome: "Kembali ke beranda",
     goBack: "Kembali",
+    explore: "Jelajahi",
+    designHubTitle: "UI/UX Design",
+    designHubIntro:
+      "Riset → prototipe → system → handoff. Case untuk hiring manager yang butuh proses, bukan hanya layar cantik.",
+    engineeringHubTitle: "Software Engineering",
+    engineeringHubIntro:
+      "Web dan mobile production — stack, ownership, dan apa yang di-ship di bawah constraint nyata.",
+    aboutHubTitle: "Tentang",
+    aboutHubIntro:
+      "Satu brand, dua jalur hiring. Craft desain dan delivery engineering dari orang yang sama.",
+    contactHubTitle: "Kontak",
+    contactHubIntro:
+      "Sebut track yang cocok dengan peran. Saya balas dengan CV dan case yang relevan.",
+    switchToDesign: "Juga design — buka Design",
+    switchToEngineering: "Juga ship kode — buka Engineering",
+    dualTrackLabel: "Dua track, satu brand",
+    dualTrackTitle: "Pilih pintu yang cocok dengan peran yang dicari.",
+    dualTrackIntro:
+      "Karya design dan engineering berdampingan. Satu orang, bukti jelas untuk tiap jalur.",
+    designDoorIntro:
+      "Riset, system, prototipe, dan handoff yang siap diimplementasikan.",
+    engineeringDoorIntro:
+      "Frontend dan fullstack production — stack, constraint, catatan delivery.",
+    openDesignHub: "Lihat karya Design",
+    openEngineeringHub: "Lihat karya Engineering",
+    selectedWork: "Karya pilihan",
+    bothTracksBadge: "Design + Engineering",
+    canonicalNote: "Studi kasus ada di",
+    appearsOnBoth: "Tampil di kedua track",
+    process: "Proses",
+    outcome: "Hasil",
+    contactHybridNote:
+      "Terbuka untuk full-time, kontrak, dan freelance. Hybrid di Kabupaten Tangerang dan Jakarta.",
   },
 } as const;
 

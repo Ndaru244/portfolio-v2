@@ -20,10 +20,17 @@ import {
 import ImageWithFallback from "@/components/ui/ImageWithFallback";
 import Button from "@/components/ui/Button";
 import ProjectJsonLd from "@/components/seo/ProjectJsonLd";
-import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
-import { Locale, Project, ProjectSection } from "@/types";
+import { Locale, Project, ProjectSection, ProjectTrack } from "@/types";
 import { useLanguage } from "@/components/layout/LanguageProvider";
 import { localizeProject } from "@/lib/i18n";
+import Breadcrumb from "@/components/layout/Breadcrumb";
+import {
+  otherTrack,
+  projectHref,
+  resolveCanonicalTrack,
+  resolveProjectTracks,
+} from "@/lib/project-routing";
+import { SEO_DATA } from "@/lib/seed-data";
 
 const ProjectGallery = dynamic(
   () => import("@/components/portfolio/ProjectGallery"),
@@ -36,11 +43,13 @@ const ProjectGallery = dynamic(
 export interface AdjacentProjectLink {
   id: string;
   title: string;
+  href?: string;
   titles?: Partial<Record<Locale, string>>;
 }
 
 interface Props {
   project: Project | null;
+  hubTrack: ProjectTrack;
   previousProject?: AdjacentProjectLink | null;
   nextProject?: AdjacentProjectLink | null;
 }
@@ -68,12 +77,12 @@ function SectionRenderer({ section }: { section: ProjectSection }) {
         />
         {section.items.map((item, i) => (
           <div key={i} className="relative">
-            <span className="absolute -left-8 sm:-left-10 top-5 flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-full border-2 border-primary bg-background text-[10px] sm:text-xs font-bold text-primary shadow-sm">
+            <span className="absolute -left-8 sm:-left-10 top-5 flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-[var(--radius-sharp)] bg-foreground text-background text-[10px] sm:text-xs font-medium">
               {i + 1}
             </span>
             <div className="surface p-4 sm:p-5">
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                <h4 className="font-semibold text-base sm:text-lg leading-snug">
+                <h4 className="font-medium text-base sm:text-lg leading-snug">
                   {item.label}
                 </h4>
                 {item.badge && <span className="badge">{item.badge}</span>}
@@ -93,7 +102,7 @@ function SectionRenderer({ section }: { section: ProjectSection }) {
         {section.items.map((item, i) => (
           <div key={i} className="surface p-4">
             <div className="flex flex-wrap gap-2 mb-1.5">
-              <h4 className="font-semibold text-sm">{item.label}</h4>
+              <h4 className="font-medium text-sm">{item.label}</h4>
               {item.badge && <span className="badge">{item.badge}</span>}
             </div>
             <p className="text-sm text-muted-foreground whitespace-pre-line">
@@ -109,7 +118,7 @@ function SectionRenderer({ section }: { section: ProjectSection }) {
       {section.items.map((item, i) => (
         <div key={i} className="surface p-4">
           <div className="flex flex-wrap gap-2 mb-1.5">
-            <h4 className="font-semibold text-sm">{item.label}</h4>
+            <h4 className="font-medium text-sm">{item.label}</h4>
             {item.badge && <span className="badge">{item.badge}</span>}
           </div>
           <p className="text-sm text-muted-foreground whitespace-pre-line">
@@ -121,13 +130,16 @@ function SectionRenderer({ section }: { section: ProjectSection }) {
   );
 }
 
-const getStatusColor = (status: string) => {
+const statusBadgeClass = (status: string) => {
   const s = (status || "").toLowerCase();
-  if (s.includes("live") || s.includes("production"))
-    return "text-emerald-500 bg-emerald-500/10 border-emerald-500/20";
-  if (s.includes("archived") || s.includes("diarsipkan"))
-    return "text-amber-500 bg-amber-500/10 border-amber-500/20";
-  return "text-blue-500 bg-blue-500/10 border-blue-500/20";
+  if (
+    s.includes("live") ||
+    s.includes("production") ||
+    s.includes("completed") ||
+    s.includes("selesai")
+  )
+    return "badge badge-accent";
+  return "badge";
 };
 
 function adjacentTitle(link: AdjacentProjectLink, locale: Locale) {
@@ -136,6 +148,7 @@ function adjacentTitle(link: AdjacentProjectLink, locale: Locale) {
 
 export default function ProjectClientView({
   project: rawProject,
+  hubTrack,
   previousProject,
   nextProject,
 }: Props) {
@@ -146,7 +159,7 @@ export default function ProjectClientView({
   if (!project) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center">
-        <h1 className="text-3xl font-semibold mb-3">{t("projectNotFound")}</h1>
+        <h1 className="font-display text-3xl mb-3">{t("projectNotFound")}</h1>
         <Button href="/" variant="primary" size="md">
           {t("backToPortfolio")}
         </Button>
@@ -157,29 +170,67 @@ export default function ProjectClientView({
   const overviewDesc = project.overview?.description || "";
   const links = project.links || {};
   const statusKey = rawProject?.status || project.status;
+  const href = projectHref(project);
+  const tracks = resolveProjectTracks(project);
+  const canonical = resolveCanonicalTrack(project);
+  const hubLabel = hubTrack === "design" ? t("design") : t("engineering");
+  const hubHref = `/${hubTrack}`;
+
+  const designStory = (
+    <>
+      <StoryBlock title={t("problem")} body={project.problem} />
+      <StoryBlock title={t("research")} body={project.research} />
+      <StoryBlock title={t("process")} body={project.constraints} />
+      <StoryBlock title={t("solution")} body={project.solution} />
+      <StoryBlock title={t("outcome")} body={project.lessonsLearned} />
+    </>
+  );
+
+  const engineeringStory = (
+    <>
+      <StoryBlock title={t("problem")} body={project.problem} />
+      <StoryBlock
+        title={t("designArchitecture")}
+        body={project.engineeringDecision}
+      />
+      <StoryBlock title={t("constraints")} body={project.constraints} />
+      <StoryBlock title={t("solution")} body={project.solution} />
+      <StoryBlock
+        title={t("development")}
+        body={project.responsibilities}
+      />
+      <StoryBlock title={t("challenges")} body={project.challenges} />
+      <StoryBlock
+        title={t("lessonsLearned")}
+        body={project.lessonsLearned}
+      />
+    </>
+  );
 
   return (
     <>
-      <ProjectJsonLd project={project} />
-      <BreadcrumbJsonLd
-        items={[
-          { name: t("home"), url: "https://ndaru-portfolio.web.app/" },
-          {
-            name: project.title,
-            url: `https://ndaru-portfolio.web.app/project/${project.id}`,
-          },
-        ]}
-      />
+      <ProjectJsonLd project={project} hubTrack={hubTrack} />
       <motion.main
         className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-16"
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: reduceMotion ? 0.01 : 0.35 }}
+        data-track={hubTrack}
       >
-        <div className="mb-5">
+        <div className="mb-6 space-y-4">
+          <Breadcrumb
+            items={[
+              { label: t("home"), href: "/" },
+              { label: hubLabel, href: hubHref },
+              {
+                label: project.title,
+                href: `${SEO_DATA.canonicalBase}${href}`,
+              },
+            ]}
+          />
           <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            href={hubHref}
+            className="inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden /> {t("back")}
           </Link>
@@ -191,11 +242,14 @@ export default function ProjectClientView({
               <span className="badge">{project.industry}</span>
               <span className="badge">{project.platform}</span>
               <span className="badge">{project.discipline}</span>
-              <span className={`badge border ${getStatusColor(statusKey)}`}>
+              <span className={statusBadgeClass(statusKey)}>
                 {project.status}
               </span>
+              {tracks.length > 1 && (
+                <span className="badge">{t("bothTracksBadge")}</span>
+              )}
             </div>
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight">
+            <h1 className="font-display text-3xl sm:text-4xl md:text-5xl tracking-[-0.026em] leading-[1.08]">
               {project.title}
             </h1>
             <p className="text-muted-foreground text-sm sm:text-base leading-relaxed max-w-[65ch]">
@@ -260,12 +314,12 @@ export default function ProjectClientView({
               )}
             </div>
           </div>
-          <div className="relative aspect-video surface overflow-hidden rounded-xl">
+          <div className="relative aspect-video ui-frame">
             <ImageWithFallback
               src={project.thumbnail}
               alt={project.title}
               fill
-              className="object-cover"
+              className="object-cover object-top"
               priority
               sizes="(max-width: 1024px) 100vw, 45vw"
               fallbackText="Thumbnail"
@@ -296,7 +350,7 @@ export default function ProjectClientView({
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2.5">
               {project.impact.map((m) => (
                 <div key={m.label} className="surface p-3.5">
-                  <p className="text-lg sm:text-xl font-semibold leading-snug">
+                  <p className="font-display text-lg sm:text-xl leading-snug">
                     {m.value}
                   </p>
                   <p className="text-[11px] text-muted-foreground mt-1">
@@ -308,29 +362,38 @@ export default function ProjectClientView({
           </section>
         ) : null}
 
+        {tracks.length > 1 && (
+          <p className="mb-6 text-sm text-muted-foreground">
+            {t("appearsOnBoth")}.{" "}
+            <Link
+              href={`/${otherTrack(canonical)}`}
+              className="underline underline-offset-2 hover:text-foreground"
+            >
+              {otherTrack(canonical) === "design"
+                ? t("design")
+                : t("engineering")}
+            </Link>
+          </p>
+        )}
+
         <div className="max-w-3xl">
-          <StoryBlock title={t("problem")} body={project.problem} />
-          <StoryBlock title={t("research")} body={project.research} />
-          <StoryBlock title={t("constraints")} body={project.constraints} />
-          <StoryBlock title={t("solution")} body={project.solution} />
-          <StoryBlock
-            title={t("designArchitecture")}
-            body={project.engineeringDecision}
-          />
-          <StoryBlock
-            title={t("development")}
-            body={project.responsibilities}
-          />
-          <StoryBlock title={t("challenges")} body={project.challenges} />
-          <StoryBlock
-            title={t("lessonsLearned")}
-            body={project.lessonsLearned}
-          />
+          {hubTrack === "design" ? designStory : engineeringStory}
+          {hubTrack === "design" && project.engineeringDecision && (
+            <StoryBlock
+              title={t("designArchitecture")}
+              body={project.engineeringDecision}
+            />
+          )}
+          {hubTrack === "engineering" && project.research && (
+            <StoryBlock title={t("research")} body={project.research} />
+          )}
         </div>
 
         {project.sections?.map((section) => (
           <section key={section.id} className="mb-8">
-            <h2 className="text-xl font-semibold mb-3">{section.title}</h2>
+            <h2 className="font-display text-xl sm:text-2xl tracking-[-0.02em] mb-3">
+              {section.title}
+            </h2>
             <SectionRenderer section={section} />
           </section>
         ))}
@@ -358,14 +421,14 @@ export default function ProjectClientView({
           >
             {previousProject ? (
               <Link
-                href={`/project/${previousProject.id}`}
-                className="surface p-4 hover:border-foreground/20 transition-colors group"
+                href={previousProject.href || hubHref}
+                className="surface p-4 group transition-transform hover:-translate-y-0.5"
               >
-                <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mb-1 inline-flex items-center gap-1">
+                <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium mb-1 inline-flex items-center gap-1">
                   <ArrowLeft className="w-3 h-3" aria-hidden />
                   {t("previousProject")}
                 </p>
-                <p className="font-semibold group-hover:text-primary transition-colors">
+                <p className="font-medium group-hover:underline underline-offset-4">
                   {adjacentTitle(previousProject, locale)}
                 </p>
               </Link>
@@ -374,14 +437,14 @@ export default function ProjectClientView({
             )}
             {nextProject ? (
               <Link
-                href={`/project/${nextProject.id}`}
-                className="surface p-4 hover:border-foreground/20 transition-colors group text-right sm:justify-self-end w-full"
+                href={nextProject.href || `/${hubTrack}/${nextProject.id}`}
+                className="surface p-4 group text-right sm:justify-self-end w-full transition-transform hover:-translate-y-0.5"
               >
-                <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mb-1 inline-flex items-center gap-1 justify-end w-full">
+                <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-medium mb-1 inline-flex items-center gap-1 justify-end w-full">
                   {t("nextProject")}
                   <ArrowRight className="w-3 h-3" aria-hidden />
                 </p>
-                <p className="font-semibold group-hover:text-primary transition-colors">
+                <p className="font-medium group-hover:underline underline-offset-4">
                   {adjacentTitle(nextProject, locale)}
                 </p>
               </Link>
@@ -404,7 +467,7 @@ function Meta({
 }) {
   return (
     <div className="surface p-3 space-y-1">
-      <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] uppercase tracking-wider font-semibold">
+      <div className="flex items-center gap-1.5 text-muted-foreground text-[10px] uppercase tracking-wider font-medium">
         <Icon className="w-3 h-3" aria-hidden />
         {label}
       </div>
