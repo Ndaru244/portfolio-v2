@@ -4,16 +4,13 @@ import { useEffect, useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Mail, Menu, X, FileText } from "lucide-react";
 import {
+  Dribbble,
   Github,
   Linkedin,
-  Mail,
-  Dribbble,
-  Menu,
-  X,
-  FileText,
-  LucideIcon,
-} from "lucide-react";
+  type BrandIcon,
+} from "@/components/icons/BrandIcons";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { useLanguage } from "./LanguageProvider";
@@ -29,7 +26,7 @@ interface Props {
 }
 
 const SOCIAL_CONFIG: Partial<
-  Record<keyof Socials, { icon: LucideIcon; label: string }>
+  Record<keyof Socials, { icon: BrandIcon; label: string }>
 > = {
   github: { icon: Github, label: "Github" },
   dribbble: { icon: Dribbble, label: "Dribbble" },
@@ -79,7 +76,7 @@ export default function Header({ profile }: Props) {
   }).filter(Boolean) as {
     key: keyof Socials;
     url: string;
-    config: { icon: LucideIcon; label: string };
+    config: { icon: BrandIcon; label: string };
   }[];
 
   return (

@@ -4,9 +4,11 @@ Portfolio bilingual (EN/ID) untuk case study product design dan software enginee
 
 ## Stack
 
-- Next.js 16, React 19, TypeScript
-- Tailwind CSS 4, Framer Motion
-- Firebase Firestore + Hosting
+- Next.js 16.5 (App Router, `output: "export"`) · React 19.3 · TypeScript 5
+- Tailwind CSS 4.3 · Framer Motion 15 · next-themes · Lucide 1
+- Firebase JS SDK 12 (Firestore client read) + Firebase Hosting
+- Firebase Admin SDK 14 (local seed / CMS only, not in static export)
+- Node.js ≥ 20.9 (Firebase 13 butuh Node ≥ 24 — ditahan)
 
 ## Setup
 
@@ -49,13 +51,12 @@ npm run start           # Serve /out
 npm run lint
 npm run typecheck
 npm run seed            # Seed Firestore via Admin SDK
-npm run test:rules      # Unit test Security Rules (emulator)
 npm run deploy:rules    # Deploy firestore.rules
 npm run deploy:hosting  # Deploy Hosting (jalankan build dulu)
 npm run deploy          # build + deploy hosting
 ```
 
-Produksi memakai `output: "export"` — preview lewat `npm run start`, bukan `next start`.
+Produksi memakai `output: "export"` — preview lewat `npm run start`, bukan `next start`. Build font Google: `npx next build --webpack` jika Turbopack gagal.
 
 ## Security notes
 

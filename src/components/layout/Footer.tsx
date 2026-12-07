@@ -1,15 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUp, Mail, Phone } from "lucide-react";
 import {
-  ArrowUp,
+  Dribbble,
   Github,
   Linkedin,
-  Mail,
-  Dribbble,
-  Phone,
-  LucideIcon,
-} from "lucide-react";
+  type BrandIcon,
+} from "@/components/icons/BrandIcons";
 import { Profile, Socials } from "@/types";
 import { useLanguage } from "./LanguageProvider";
 import Button from "@/components/ui/Button";
@@ -19,7 +17,7 @@ interface Props {
   profile: Profile | null;
 }
 
-const SOCIAL_ICONS: Partial<Record<keyof Socials, LucideIcon>> = {
+const SOCIAL_ICONS: Partial<Record<keyof Socials, BrandIcon>> = {
   linkedin: Linkedin,
   github: Github,
   dribbble: Dribbble,

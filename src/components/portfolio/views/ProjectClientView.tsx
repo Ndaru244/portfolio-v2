@@ -6,9 +6,7 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  Github,
   ExternalLink,
-  Figma,
   FileText,
   Play,
   Briefcase,
@@ -17,6 +15,7 @@ import {
   Clock,
   Users,
 } from "lucide-react";
+import { Figma, Github } from "@/components/icons/BrandIcons";
 import ImageWithFallback from "@/components/ui/ImageWithFallback";
 import Button from "@/components/ui/Button";
 import ProjectJsonLd from "@/components/seo/ProjectJsonLd";

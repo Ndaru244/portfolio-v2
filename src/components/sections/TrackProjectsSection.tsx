@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Github, ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import { Github } from "@/components/icons/BrandIcons";
 import ImageWithFallback from "@/components/ui/ImageWithFallback";
 import { Project, ProjectTrack } from "@/types";
 import { useLanguage } from "@/components/layout/LanguageProvider";
