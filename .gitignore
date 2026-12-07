@@ -50,8 +50,9 @@ Thumbs.db
 **/SKILL.md
 **/skills/
 
-# Project docs (local only)
+# Project docs / local test harness (local only)
 /docs/
+/security_rules_test_firestore/
 
 # Local-only CMS
 src/app/admin/
