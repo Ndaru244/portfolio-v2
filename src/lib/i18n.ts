@@ -31,6 +31,9 @@ export const messages = {
     aboutTitle: "How I work from Figma to code",
     experience: "Experience",
     experienceTitle: "Where I've worked",
+    typeWork: "Work",
+    typeContract: "Contract",
+    typeInternship: "Internship",
     featuredProjects: "Featured Projects",
     projectsTitle: "Selected case studies",
     skills: "Skills",
@@ -124,7 +127,7 @@ export const messages = {
     designDoorIntro:
       "Research, systems, prototypes, and handoff engineers can ship.",
     engineeringDoorIntro:
-      "Production frontends and fullstack systems — stack, constraints, delivery notes.",
+      "Production frontends and fullstack systems: stack, constraints, delivery notes.",
     viewAll: "View all",
     openDesignHub: "View all design projects",
     openEngineeringHub: "View all engineering projects",
@@ -160,6 +163,9 @@ export const messages = {
     aboutTitle: "Cara saya bekerja dari Figma hingga implementasi",
     experience: "Pengalaman",
     experienceTitle: "Tempat saya berkarya",
+    typeWork: "Karyawan",
+    typeContract: "Kontrak",
+    typeInternship: "Magang",
     featuredProjects: "Proyek Pilihan",
     projectsTitle: "Studi kasus terpilih",
     skills: "Keahlian",
@@ -253,7 +259,7 @@ export const messages = {
     designDoorIntro:
       "Riset, system, prototipe, dan handoff yang siap diimplementasikan.",
     engineeringDoorIntro:
-      "Frontend dan fullstack production — stack, constraint, catatan delivery.",
+      "Frontend dan fullstack production: stack, constraint, catatan delivery.",
     viewAll: "Lihat semua",
     openDesignHub: "Lihat semua proyek desain",
     openEngineeringHub: "Lihat semua proyek engineering",

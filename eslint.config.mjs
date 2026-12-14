@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    ".agents/**",
+    ".claude/**",
     ".cursor/**",
     "graphify-out/**",
     "security_rules_test_firestore/**",

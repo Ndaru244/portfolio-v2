@@ -81,9 +81,9 @@ function SectionRenderer({ section }: { section: ProjectSection }) {
             </span>
             <div className="surface p-4 sm:p-5">
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                <h4 className="font-medium text-base sm:text-lg leading-snug">
+                <h3 className="font-medium text-base sm:text-lg leading-snug">
                   {item.label}
-                </h4>
+                </h3>
                 {item.badge && <span className="badge">{item.badge}</span>}
               </div>
               <p className="text-sm sm:text-base text-muted-foreground leading-relaxed whitespace-pre-line">
@@ -101,7 +101,7 @@ function SectionRenderer({ section }: { section: ProjectSection }) {
         {section.items.map((item, i) => (
           <div key={i} className="surface p-4">
             <div className="flex flex-wrap gap-2 mb-1.5">
-              <h4 className="font-medium text-sm">{item.label}</h4>
+              <h3 className="font-medium text-sm">{item.label}</h3>
               {item.badge && <span className="badge">{item.badge}</span>}
             </div>
             <p className="text-sm text-muted-foreground whitespace-pre-line">
@@ -117,7 +117,7 @@ function SectionRenderer({ section }: { section: ProjectSection }) {
       {section.items.map((item, i) => (
         <div key={i} className="surface p-4">
           <div className="flex flex-wrap gap-2 mb-1.5">
-            <h4 className="font-medium text-sm">{item.label}</h4>
+            <h3 className="font-medium text-sm">{item.label}</h3>
             {item.badge && <span className="badge">{item.badge}</span>}
           </div>
           <p className="text-sm text-muted-foreground whitespace-pre-line">
@@ -210,6 +210,7 @@ export default function ProjectClientView({
     <>
       <ProjectJsonLd project={project} hubTrack={hubTrack} />
       <motion.main
+        id="main-content"
         className="max-w-5xl mx-auto px-4 sm:px-6 pt-24 pb-16"
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
@@ -332,13 +333,13 @@ export default function ProjectClientView({
           <Meta
             icon={Clock}
             label={t("duration")}
-            value={project.duration || "—"}
+            value={project.duration || "-"}
           />
           <Meta
             icon={Users}
             label={t("team")}
             value={
-              project.team ? `${project.team.size} · ${project.team.role}` : "—"
+              project.team ? `${project.team.size} · ${project.team.role}` : "-"
             }
           />
         </div>

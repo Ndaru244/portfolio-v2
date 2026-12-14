@@ -54,11 +54,13 @@ export default function HeroSection({ profile }: Props) {
             </div>
           </div>
           <h1 className="font-display text-balance text-[clamp(2.25rem,11.5vw,3.75rem)] lg:text-[clamp(3.5rem,5.5vw,4.5rem)] leading-[1.05]">
-            {profile.name}
+            {profile.name}{" "}
+            <span className="mt-3 block font-sans text-lg sm:text-2xl font-medium leading-snug">
+              {profile.role}
+            </span>
           </h1>
         </div>
         <div className="space-y-3">
-          <p className="text-balance text-lg sm:text-2xl font-medium">{profile.role}</p>
           <p className="text-balance text-base sm:text-lg text-muted-foreground leading-relaxed max-w-[48ch]">
             {profile.bio_short}
           </p>

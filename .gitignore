@@ -1,19 +1,10 @@
 # Dependencies
 node_modules/
-.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
 
 # Build
 .next/
 out/
 /public/cv/cv-*.pdf
-build/
-.turbo
 *.tsbuildinfo
 next-env.d.ts
 
@@ -21,88 +12,69 @@ next-env.d.ts
 .env
 .env.*
 !.env.example
-/secrets/
-.aws/
-.npmrc
-.netrc
-*.pfx
-*.jks
-*.keystore
 *.env
 *.env.local
 *.env.*.local
 .envrc
-*.secret.*
-*.secrets.*
-*service_account*.json
-*firebase-admin*.json
-google-services.json
-GoogleService-Info.plist
+/secrets/
+.aws/
+.npmrc
+.netrc
 *.pem
 *.p12
+*.pfx
 *.key
+*.jks
+*.keystore
+*.secret.*
+*.secrets.*
 *credentials*.json
-*serviceAccount*.json
+*service_account*.json
 *service-account*.json
+*serviceAccount*.json
+*firebase-admin*.json
 *adminsdk*.json
+google-services.json
+GoogleService-Info.plist
 
 # Firebase local
 .firebase/
 *-debug.log
 firebase-debug.log*
-firestore-debug.log*
-ui-debug.log
 
-# Local tooling / IDE / agent skills
-.cursor/
-.claude/
-.zcode/
-.agents/
-.agent/
-.codex/
-.codebase-memory/
-.aider*
-.continue/
-.gemini/
-.windsurf/
-.github/instructions/
-.github/prompts/
-.github/copilot-instructions.md
+# Agent tooling
 AGENTS.md
-AGENTS.override.md
 CLAUDE.md
-GEMINI.md
-AI_INSTRUCTIONS.md
-.cursorrules
-.cursorignore
-.windsurfrules
+.agents/
+.claude/
 .mcp.json
+.callrules.lock
+skills-lock.json
+.cbmignore
+.graphifyignore
 .playwright-mcp/
+.playwright-cli/
 .taste-skill/
+**/SKILL.md
+**/skills/
+
+# Editor / OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-**/SKILL.md
-**/skills/
-
-# Project docs / local test harness (local only)
-/docs/
-/security_rules_test_firestore/
-
-# Local-only CMS
-src/app/admin/
-src/.admin-temp/
-
-# Local artifacts
-coverage/
-.vercel/
-audit-evidence/
-graphify-out/
-*.log
-playwright-report/
-test-results/
-tmp/
 *.bak
 *.swp
 *~
+
+# Local only
+/docs/
+/security_rules_test_firestore/
+src/app/admin/
+src/.admin-temp/
+audit-evidence/
+coverage/
+playwright-report/
+test-results/
+tmp/
+*.log

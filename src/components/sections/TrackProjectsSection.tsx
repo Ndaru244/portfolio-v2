@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { Github } from "@/components/icons/BrandIcons";
 import ImageWithFallback from "@/components/ui/ImageWithFallback";
@@ -21,29 +20,21 @@ interface Props {
 
 export default function TrackProjectsSection({ track, projects }: Props) {
   const { t } = useLanguage();
-  const reduceMotion = useReducedMotion();
   if (!projects.length) return null;
 
   return (
     <section className="section-spacing">
       <h2 className="sr-only">{t("projectsTitle")}</h2>
       <div className="grid grid-cols-1 gap-8 md:gap-10">
-        {projects.map((project, i) => {
+        {projects.map((project) => {
           const href = projectHref(project);
           const tracks = resolveProjectTracks(project);
           const isBoth = tracks.length > 1;
           const canonical = resolveCanonicalTrack(project);
 
           return (
-            <motion.article
+            <article
               key={project.id}
-              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                delay: reduceMotion ? 0 : i * 0.04,
-                duration: reduceMotion ? 0.01 : 0.35,
-              }}
               className="bento-card"
             >
               <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
@@ -68,7 +59,7 @@ export default function TrackProjectsSection({ track, projects }: Props) {
                       <span className="badge">{t("bothTracksBadge")}</span>
                     )}
                   </div>
-                  <Link href={href} className="group inline-flex items-start gap-2">
+                  <Link href={href} className="group -my-1.5 inline-flex items-start gap-2 py-1.5">
                     <h3 className="font-display text-2xl sm:text-3xl tracking-[-0.02em] group-hover:underline underline-offset-4">
                       {project.title}
                     </h3>
@@ -195,7 +186,7 @@ export default function TrackProjectsSection({ track, projects }: Props) {
                   )}
                 </div>
               </div>
-            </motion.article>
+            </article>
           );
         })}
       </div>

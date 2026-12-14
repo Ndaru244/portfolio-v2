@@ -50,7 +50,7 @@ export default function Breadcrumb({ items, className }: Props) {
                 ) : (
                   <Link
                     href={item.href}
-                    className="hover:text-foreground transition-colors"
+                    className="-my-3 inline-flex min-h-11 items-center hover:text-foreground transition-colors"
                   >
                     {item.label}
                   </Link>

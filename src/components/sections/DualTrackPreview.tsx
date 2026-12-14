@@ -99,7 +99,7 @@ function TrackColumn({
                     {project.summary ||
                       [project.role, project.impact?.[0]?.value]
                         .filter(Boolean)
-                        .join(" — ")}
+                        .join(": ")}
                   </p>
                 )}
               </div>

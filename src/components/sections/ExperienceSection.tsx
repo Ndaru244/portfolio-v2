@@ -1,22 +1,22 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { Briefcase, Calendar } from "lucide-react";
 import { Experience } from "@/types";
 import { useLanguage } from "@/components/layout/LanguageProvider";
+import { MessageKey } from "@/lib/i18n";
 
 interface Props {
   experience: Experience[];
 }
 
-function formatExperienceType(type: string) {
-  if (!type) return type;
-  return type.charAt(0).toUpperCase() + type.slice(1).toLowerCase();
-}
+const TYPE_KEYS: Record<string, MessageKey> = {
+  work: "typeWork",
+  contract: "typeContract",
+  internship: "typeInternship",
+};
 
 export default function ExperienceSection({ experience }: Props) {
   const { t } = useLanguage();
-  const reduceMotion = useReducedMotion();
   if (!experience.length) return null;
 
   return (
@@ -24,16 +24,9 @@ export default function ExperienceSection({ experience }: Props) {
       <p className="section-label mb-3">{t("experience")}</p>
       <h2 className="section-title mb-8">{t("experienceTitle")}</h2>
       <div className="space-y-3">
-        {experience.map((exp, i) => (
-          <motion.article
+        {experience.map((exp) => (
+          <article
             key={exp.id}
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              delay: reduceMotion ? 0 : i * 0.05,
-              duration: reduceMotion ? 0.01 : 0.3,
-            }}
             className="surface p-5 md:p-6 flex flex-col md:flex-row gap-4 md:gap-5"
           >
             <div className="p-2.5 bg-muted rounded-[var(--radius-sharp)] h-fit shrink-0">
@@ -54,10 +47,10 @@ export default function ExperienceSection({ experience }: Props) {
                 {exp.description}
               </p>
               <span className="badge mt-1">
-                {formatExperienceType(exp.type)}
+                {TYPE_KEYS[exp.type?.toLowerCase()] ? t(TYPE_KEYS[exp.type.toLowerCase()]) : exp.type}
               </span>
             </div>
-          </motion.article>
+          </article>
         ))}
       </div>
     </section>

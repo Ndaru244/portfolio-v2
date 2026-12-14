@@ -7,19 +7,19 @@
     "node": ">=20.9.0"
   },
   "scripts": {
-    "build:cv": "node scripts/build-cv.mjs",
     "predev": "npm run build:cv",
     "dev": "next dev",
     "prebuild": "npm run build:cv",
-    "build": "if [ -d src/app/admin ]; then test ! -e src/.admin-temp && mv src/app/admin src/.admin-temp || exit 1; trap 'mv src/.admin-temp src/app/admin' EXIT; fi; next build --webpack",
+    "build": "sh scripts/build.sh",
     "start": "npx --yes serve@latest out",
+    "build:cv": "node scripts/build-cv.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "seed": "tsx scripts/seed.ts",
     "test:rules": "npm --prefix security_rules_test_firestore test",
-    "deploy:rules": "npx -y firebase-tools@latest deploy --only firestore:rules --project ndaru-portfolio",
+    "seed": "tsx scripts/seed.ts",
+    "deploy": "npm run build && npm run deploy:hosting",
     "deploy:hosting": "npx -y firebase-tools@latest deploy --only hosting --project ndaru-portfolio",
-    "deploy": "npm run build && npm run deploy:hosting"
+    "deploy:rules": "npx -y firebase-tools@latest deploy --only firestore:rules --project ndaru-portfolio"
   },
   "dependencies": {
     "@codemirror/lang-json": "^6.0.2",
@@ -40,7 +40,6 @@
     "@types/node": "^20.19.43",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "autoprefixer": "^10.7.1",
     "dotenv": "^18.0.10",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.0",

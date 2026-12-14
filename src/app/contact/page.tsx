@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo-metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact",
   description:
-    "Contact Ndaru L Santosa — open to full-time, contract, and freelance. Hybrid in Kabupaten Tangerang and Jakarta.",
+    "Contact Ndaru L Santosa: open to full-time, contract, and freelance. Hybrid in Kabupaten Tangerang and Jakarta.",
   path: "/contact",
 });
 

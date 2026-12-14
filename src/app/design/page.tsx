@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo-metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "UI/UX Design",
   description:
-    "UI/UX design track — research, systems, prototypes, and handoff ready for implementation.",
+    "UI/UX design track: research, systems, prototypes, and handoff ready for implementation.",
   path: "/design",
 });
 

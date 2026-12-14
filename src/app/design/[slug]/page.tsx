@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import Header from "@/components/layout/Header";
+import SkipLink from "@/components/layout/SkipLink";
 import Footer from "@/components/layout/Footer";
 import ProjectClientView from "@/components/portfolio/views/ProjectClientView";
 import { getProfile, getProjectBySlug, getProjects } from "@/repositories";
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: PageProps) {
   }
   const localized = localizeProject(project, "en");
   return buildPageMetadata({
-    title: `${localized.title} — Design Case Study`,
+    title: `${localized.title}: Design Case Study`,
     description: localized.overview?.description || SEO_DATA.description,
     path: href,
     image: localized.thumbnail,
@@ -67,6 +68,7 @@ export default async function DesignProjectPage({ params }: PageProps) {
       className="min-h-screen font-sans text-foreground overflow-x-hidden relative"
       data-track="design"
     >
+      <SkipLink />
       <Header profile={profile} />
       <ProjectClientView
         project={project}

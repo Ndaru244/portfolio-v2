@@ -5,7 +5,7 @@ import { buildPageMetadata } from "@/lib/seo-metadata";
 export const metadata: Metadata = buildPageMetadata({
   title: "About",
   description:
-    "About Ndaru L Santosa — UI/UX Designer & Software Engineer bridging design decisions to shippable code.",
+    "About Ndaru L Santosa, UI/UX Designer & Software Engineer bridging design decisions to shippable code.",
   path: "/about",
 });
 
