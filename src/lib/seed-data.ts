@@ -428,7 +428,7 @@ export const SEO_DATA: SeoConfig = {
     "Design System",
     "Next.js Portfolio",
   ],
-  ogImage: "/assets/img/preview/preview.webp",
+  ogImage: "/og-image.png",
   canonicalBase: "https://ndaru-portfolio.web.app",
   twitterHandle: "@ndaruls",
   locale: "id_ID",
@@ -489,7 +489,7 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       duration: "Jun 2026 - 5 Des 2026",
       team: { size: 4, role: "Frontend Developer" },
       links: {
-        live: null,
+        live: "https://hyroc.pertaminapatraniaga.com/",
         github: null,
         figma: null,
       },

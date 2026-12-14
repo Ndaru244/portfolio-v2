@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import ProjectClientView from "@/components/portfolio/views/ProjectClientView";
 import { getProfile, getProjectBySlug, getProjects } from "@/repositories";
 import { SEO_DATA } from "@/lib/seed-data";
+import { localizeProject } from "@/lib/i18n";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import {
   filterProjectsByTrack,
@@ -35,11 +36,12 @@ export async function generateMetadata({ params }: PageProps) {
   if (resolveCanonicalTrack(project) !== "engineering") {
     return { alternates: { canonical: href } };
   }
+  const localized = localizeProject(project, "en");
   return buildPageMetadata({
-    title: `${project.title} — Engineering Case Study`,
-    description: project.overview?.description || SEO_DATA.description,
+    title: `${localized.title} — Engineering Case Study`,
+    description: localized.overview?.description || SEO_DATA.description,
     path: href,
-    image: project.thumbnail,
+    image: localized.thumbnail,
     type: "article",
   });
 }

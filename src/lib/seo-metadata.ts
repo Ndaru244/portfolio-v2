@@ -1,7 +1,54 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import { SEO_DATA } from "@/lib/seed-data";
 
-const DEFAULT_OG = "/assets/img/preview/preview.webp";
+const DEFAULT_OG = "/og-image.png";
+
+function readLocalImageDimensions(
+  imagePath: string,
+): { width: number; height: number } | undefined {
+  if (!imagePath.startsWith("/")) return undefined;
+  try {
+    const file = readFileSync(join(process.cwd(), "public", imagePath));
+    // PNG IHDR chunk
+    if (file.subarray(0, 8).toString("hex") === "89504e470d0a1a0a") {
+      return {
+        width: file.readUInt32BE(16),
+        height: file.readUInt32BE(20),
+      };
+    }
+    // WebP RIFF header
+    if (
+      file.subarray(0, 4).toString("ascii") === "RIFF" &&
+      file.subarray(8, 12).toString("ascii") === "WEBP"
+    ) {
+      const chunk = file.subarray(12, 16).toString("ascii");
+      if (chunk === "VP8 " && file.length >= 30) {
+        return {
+          width: file.readUInt16LE(26) & 0x3fff,
+          height: file.readUInt16LE(28) & 0x3fff,
+        };
+      }
+      if (chunk === "VP8L" && file.length >= 25) {
+        const bits = file.readUInt32LE(21);
+        return {
+          width: (bits & 0x3fff) + 1,
+          height: ((bits >> 14) & 0x3fff) + 1,
+        };
+      }
+      if (chunk === "VP8X" && file.length >= 30) {
+        return {
+          width: 1 + (file[24] | (file[25] << 8) | (file[26] << 16)),
+          height: 1 + (file[27] | (file[28] << 8) | (file[29] << 16)),
+        };
+      }
+    }
+  } catch {
+    return undefined;
+  }
+  return undefined;
+}
 
 export function absoluteUrl(path: string): string {
   if (path.startsWith("http")) return path;
@@ -27,6 +74,7 @@ export function buildPageMetadata({
 }): Metadata {
   const url = absoluteUrl(path);
   const ogImage = image || SEO_DATA.ogImage || DEFAULT_OG;
+  const dimensions = readLocalImageDimensions(ogImage);
 
   return {
     title: title.includes("|") ? { absolute: title } : title,
@@ -55,8 +103,7 @@ export function buildPageMetadata({
       images: [
         {
           url: ogImage,
-          width: 1200,
-          height: 630,
+          ...(dimensions ? dimensions : {}),
           alt: title,
         },
       ],

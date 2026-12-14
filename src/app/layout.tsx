@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Libre_Franklin, Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "@/components/layout/providers";
+import { SEO_DATA } from "@/lib/seed-data";
 import "./globals.css";
 
 const display = Source_Serif_4({
@@ -16,48 +17,39 @@ const text = Libre_Franklin({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://ndaru-portfolio.web.app"),
+  metadataBase: new URL(SEO_DATA.canonicalBase),
   title: {
-    default: "Ndaru Langgeng Santosa | UI/UX Designer & Software Engineer",
-    template: "%s | Ndaru Langgeng Santosa Portfolio",
+    default: SEO_DATA.title,
+    template: `%s | ${SEO_DATA.siteName}`,
   },
-  description:
-    "Ndaru L Santosa — UI/UX Designer & Software Engineer in Tangerang. Bridging Figma decisions to production web and mobile.",
-  keywords: [
-    "Ndaru Langgeng Santosa",
-    "UI/UX Designer Tangerang",
-    "Software Engineer Indonesia",
-    "Design System",
-    "Next.js Portfolio",
-  ],
-  authors: [{ name: "Ndaru Langgeng Santosa", url: "https://ndaru-portfolio.web.app" }],
+  description: SEO_DATA.description,
+  keywords: SEO_DATA.keywords,
+  authors: [{ name: "Ndaru Langgeng Santosa", url: SEO_DATA.canonicalBase }],
   creator: "Ndaru Langgeng Santosa",
   publisher: "Ndaru Langgeng Santosa",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Ndaru Langgeng Santosa | UI/UX Designer & Software Engineer",
-    description:
-      "Ndaru L Santosa — UI/UX Designer & Software Engineer in Tangerang. Bridging Figma decisions to production web and mobile.",
-    url: "https://ndaru-portfolio.web.app",
-    siteName: "Ndaru Langgeng Santosa Portfolio",
-    locale: "id_ID",
+    title: SEO_DATA.title,
+    description: SEO_DATA.description,
+    url: SEO_DATA.canonicalBase,
+    siteName: SEO_DATA.siteName,
+    locale: SEO_DATA.locale || "id_ID",
     type: "website",
     images: [
       {
-        url: "/assets/img/preview/preview.webp",
+        url: SEO_DATA.ogImage,
         width: 1200,
         height: 630,
-        alt: "Ndaru Langgeng Santosa Portfolio Preview",
+        alt: SEO_DATA.siteName,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ndaru Langgeng Santosa | UI/UX Designer & Software Engineer",
-    description:
-      "Ndaru L Santosa — UI/UX Designer & Software Engineer in Tangerang.",
-    images: ["/assets/img/preview/preview.webp"],
-    creator: "@ndaruls",
+    title: SEO_DATA.title,
+    description: SEO_DATA.description,
+    images: [SEO_DATA.ogImage],
+    creator: SEO_DATA.twitterHandle,
   },
   robots: {
     index: true,

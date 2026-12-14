@@ -6,17 +6,12 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Ndaru Langgeng Santosa Portfolio',
     short_name: 'Ndaru Porto',
-    description: 'Portfolio of Ndaru Langgeng Santosa, UI/UX Designer & Web Developer',
+    description: 'Portfolio of Ndaru Langgeng Santosa, UI/UX Designer & Software Engineer',
     start_url: '/',
     display: 'standalone',
-    background_color: '#000000',
-    theme_color: '#000000',
+    background_color: '#05070a',
+    theme_color: '#1f2b4d',
     icons: [
-      {
-        src: '/favicon.ico',
-        sizes: 'any',
-        type: 'image/x-icon',
-      },
       {
         src: '/icon-192.png',
         sizes: '192x192',
@@ -28,9 +23,9 @@ export default function manifest(): MetadataRoute.Manifest {
         type: 'image/png',
       },
       {
-        src: '/apple-touch-icon.png',
-        sizes: '180x180',
-        type: 'image/png',
+        src: '/icon.svg',
+        sizes: 'any',
+        type: 'image/svg+xml',
       },
     ],
   };
