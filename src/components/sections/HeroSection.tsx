@@ -59,7 +59,7 @@ export default function HeroSection({ profile }: Props) {
         </div>
         <div className="space-y-3">
           <p className="text-balance text-lg sm:text-2xl font-medium">{profile.role}</p>
-          <p className="text-balance text-base sm:text-lg text-muted-foreground leading-relaxed max-w-[44ch]">
+          <p className="text-balance text-base sm:text-lg text-muted-foreground leading-relaxed max-w-[48ch]">
             {profile.bio_short}
           </p>
           <div className="flex gap-3 pt-3">

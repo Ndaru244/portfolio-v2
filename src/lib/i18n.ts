@@ -45,7 +45,7 @@ export const messages = {
     verify: "Verify",
     contactTitle: "Have a project or role in mind?",
     contactDescription:
-      "Tell me what you’re building and where you need help. I’ll send the relevant CV and examples of my work.",
+      "Tell me what you’re building and where you need help. I’ll share the most relevant examples of my work.",
     emailMe: "Email me",
     call: "Call",
     connect: "Connect",
@@ -114,7 +114,7 @@ export const messages = {
       "One brand, two hiring paths. Design craft and engineering delivery from the same person.",
     contactHubTitle: "Contact",
     contactHubIntro:
-      "Say which track fits the role. I'll reply with the matching CV and relevant cases.",
+      "Say which track fits the role. I'll reply with the most relevant examples of my work.",
     switchToDesign: "View design projects",
     switchToEngineering: "View engineering projects",
     dualTrackLabel: "Two tracks, one brand",
@@ -174,7 +174,7 @@ export const messages = {
     verify: "Verifikasi",
     contactTitle: "Ada proyek atau lowongan?",
     contactDescription:
-      "Ceritakan apa yang sedang Anda bangun dan bantuan yang dibutuhkan. Saya akan mengirimkan CV dan contoh proyek yang relevan.",
+      "Ceritakan apa yang sedang Anda bangun dan bantuan yang dibutuhkan. Saya akan membagikan contoh karya yang paling relevan.",
     emailMe: "Kirim email",
     call: "Telepon",
     connect: "Terhubung",
@@ -243,7 +243,7 @@ export const messages = {
       "Satu brand, dua jalur hiring. Craft desain dan delivery engineering dari orang yang sama.",
     contactHubTitle: "Kontak",
     contactHubIntro:
-      "Sebut track yang cocok dengan peran. Saya balas dengan CV dan case yang relevan.",
+      "Sebut track yang cocok dengan peran. Saya balas dengan contoh karya yang paling relevan.",
     switchToDesign: "Lihat proyek desain",
     switchToEngineering: "Lihat proyek engineering",
     dualTrackLabel: "Dua track, satu brand",

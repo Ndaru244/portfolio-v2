@@ -94,6 +94,14 @@ function TrackColumn({
                 <p className="text-sm text-muted-foreground mt-1">
                   {project.industry}
                 </p>
+                {(project.summary || project.role || project.impact?.[0]?.value) && (
+                  <p className="text-sm text-muted-foreground/90 mt-1.5 leading-snug line-clamp-2">
+                    {project.summary ||
+                      [project.role, project.impact?.[0]?.value]
+                        .filter(Boolean)
+                        .join(" — ")}
+                  </p>
+                )}
               </div>
             </Link>
           </li>

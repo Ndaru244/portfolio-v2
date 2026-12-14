@@ -30,9 +30,9 @@ export const PROFILE_DATA = {
     location: "Tangerang, Indonesia",
     status: "Available for Hire",
     bio_short:
-      "Bridging creative design in Figma with technical feasibility in code.",
+      "I design and build web and mobile apps from Figma to production — using React, Next.js, TypeScript, Laravel, and Flutter.",
     bio_long:
-      "I bridge user-centered design and software engineering. With a full-stack background, I create intuitive interfaces grounded in research and tuned for performance, then turn them into products that can ship.",
+      "I bridge user-centered design and software engineering from research to production. On SIALAM, usability testing and simplifying a fragmented registration flow lifted task completion by 25%; on HYROC, I built 6 enterprise procurement workflows and dynamic RBAC in React and TypeScript.",
     socials: {
       github: "https://github.com/Ndaru244",
       linkedin: "https://linkedin.com/in/ndaru-langgeng-santosa-2b926b1a6/",
@@ -48,18 +48,18 @@ export const PROFILE_DATA = {
         location: "Tangerang, Indonesia",
         status: "Available for Hire",
         bio_short:
-          "Bridging creative design in Figma with technical feasibility in code.",
+          "I design and build web and mobile apps from Figma to production — using React, Next.js, TypeScript, Laravel, and Flutter.",
         bio_long:
-          "I bridge user-centered design and software engineering. With a full-stack background, I create intuitive interfaces grounded in research and tuned for performance, then turn them into products that can ship.",
+          "I bridge user-centered design and software engineering from research to production. On SIALAM, usability testing and simplifying a fragmented registration flow lifted task completion by 25%; on HYROC, I built 6 enterprise procurement workflows and dynamic RBAC in React and TypeScript.",
       },
       id: {
         role: "UI/UX Designer & Software Engineer",
         location: "Tangerang, Indonesia",
         status: "Terbuka untuk Peluang Kerja",
         bio_short:
-          "Menjembatani desain kreatif di Figma dengan kelayakan teknis dalam kode.",
+          "Saya merancang dan membangun aplikasi web dan mobile dari Figma hingga produksi — dengan React, Next.js, TypeScript, Laravel, dan Flutter.",
         bio_long:
-          "Saya menjembatani desain yang berpusat pada pengguna dan software engineering. Dengan latar belakang full-stack, saya merancang antarmuka intuitif berbasis riset, menyesuaikannya untuk performa, lalu mewujudkannya menjadi produk yang bisa di-ship.",
+          "Saya menjembatani desain berpusat pada pengguna dan software engineering dari riset hingga produksi. Di SIALAM, usability testing dan penyederhanaan alur daftar menaikkan task completion 25%; di HYROC, saya membangun 6 alur e-procurement enterprise beserta RBAC dinamis di React dan TypeScript.",
       },
     },
   },
@@ -420,7 +420,7 @@ export const SEO_DATA: SeoConfig = {
   siteName: "Ndaru Langgeng Santosa Portfolio",
   title: "Ndaru Langgeng Santosa | UI/UX Designer & Software Engineer",
   description:
-    "Ndaru L Santosa — UI/UX Designer & Software Engineer in Tangerang. Bridging Figma decisions to production web and mobile.",
+    "Ndaru L Santosa — UI/UX Designer & Software Engineer in Tangerang. Designing and shipping web & mobile apps with Figma, React, Next.js, Laravel, and Flutter.",
   keywords: [
     "Ndaru Langgeng Santosa",
     "UI/UX Designer Tangerang",
@@ -458,6 +458,8 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "Pertamina Patra Niaga",
       role: "Frontend Developer",
       status: "Completed",
+      summary:
+        "Frontend Developer — Menyatukan 6 alur pengadaan multi-bidder yang kompleks ke dalam shared domain kernel dan RBAC dinamis 3 lapis.",
       order: 0,
       featured: true,
       overview: {
@@ -569,6 +571,8 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "Arsari Tambang",
       role: "Frontend Developer",
       status: "Completed",
+      summary:
+        "Frontend Developer — Menstandarkan antarmuka data offshore, biaya, dan alat operasional lintas modul menggunakan Next.js dan Redux Toolkit.",
       order: 1,
       featured: true,
       overview: {
@@ -677,6 +681,8 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "SDN Sunter Agung 12 PG",
       role: "Web Developer",
       status: "Completed",
+      summary:
+        "Web Developer — Mengganti absensi manual yang rentan jaringan buruk dengan sinkronisasi offline-first dan laporan PDF siap cetak.",
       order: 2,
       featured: true,
       overview: {
@@ -788,6 +794,8 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "SDN Sunter Agung 12 PG",
       role: "Web Developer",
       status: "Live",
+      summary:
+        "Web Developer — Mengganti arsip surat kertas dan buku klapper dengan sistem persuratan digital dan portal publik sekolah.",
       order: 3,
       featured: true,
       overview: {
@@ -899,6 +907,8 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "Solvera Global Teknologi",
       role: "UI/UX Designer",
       status: "Completed",
+      summary:
+        "UI/UX Designer — Merombak situs korporat yang usang dan sulit dinavigasi menjadi style guide Figma terdokumentasi siap handoff.",
       order: 4,
       featured: true,
       overview: {
@@ -988,6 +998,8 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "Bhinneka Alam Nusantara",
       role: "UI/UX Designer",
       status: "Completed",
+      summary:
+        "UI/UX Designer — Menyederhanakan pendaftaran pendakian yang terpecah menjadi profil tim terpadu; task completion naik 25%.",
       order: 5,
       featured: true,
       overview: {
@@ -1070,6 +1082,8 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "Omhut Parkopi",
       role: "Web Developer",
       status: "Completed",
+      summary:
+        "Web Developer — Mengganti pencatatan pesanan manual kafe dengan POS web, pemetaan stok bahan baku, dan struk thermal.",
       order: 6,
       featured: true,
       overview: {
@@ -1151,6 +1165,8 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "Crooked Indonesia",
       role: "Web Developer",
       status: "Archived",
+      summary:
+        "Web Developer — Membangun backend relasional dan logika katalog untuk menopang toko e-commerce fashion saat lonjakan trafik.",
       order: 7,
       featured: true,
       overview: {
@@ -1232,6 +1248,8 @@ export const PROJECTS_DATA: { id: string; data: Project }[] = [
       client: "PPOB & Counter Owners",
       role: "Lead Developer & UI/UX Designer",
       status: "Live",
+      summary:
+        "Lead Developer & UI/UX — Memangkas ketik ulang struk konter dengan OCR ML Kit, editor cepat, dan cetak Bluetooth ESC/POS 58/80mm.",
       order: 8,
       featured: true,
       overview: {
@@ -1313,6 +1331,8 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     discipline: "Frontend",
     client: "Pertamina Patra Niaga",
     status: "Completed",
+    summary:
+      "Frontend Developer — Unified 6 complex multi-bidder procurement workflows with a shared domain kernel and 3-layer dynamic RBAC.",
     overview: {
       title: "Project Overview",
       description:
@@ -1395,6 +1415,8 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     discipline: "Frontend",
     client: "Arsari Tambang",
     status: "Completed",
+    summary:
+      "Frontend Developer — Standardized offshore, cost, and equipment reporting workflows across modules with Next.js and Redux Toolkit.",
     overview: {
       title: "Project Overview",
       description:
@@ -1474,6 +1496,8 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     platform: "Web",
     discipline: "Full-stack",
     status: "Completed",
+    summary:
+      "Web Developer — Replaced fragile manual attendance on unstable networks with offline-first sync and print-ready PDF exports.",
     overview: {
       title: "Project Overview",
       description:
@@ -1552,6 +1576,8 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     platform: "Web",
     discipline: "Full-stack",
     status: "Live",
+    summary:
+      "Web Developer — Replaced paper letter logs and klapper books with digital correspondence tracking and a public school portal.",
     overview: {
       title: "Executive Summary",
       description:
@@ -1630,6 +1656,8 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     platform: "Web",
     discipline: "UI/UX",
     status: "Completed",
+    summary:
+      "UI/UX Designer — Modernized a dated corporate site with clearer service navigation and a Figma style guide ready for handoff.",
     overview: {
       title: "Project Overview",
       description:
@@ -1687,6 +1715,8 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     platform: "Mobile",
     discipline: "UI/UX",
     status: "Completed",
+    summary:
+      "UI/UX Designer — Simplified fragmented climbing registration with reusable team profiles, lifting task completion by 25%.",
     overview: {
       title: "Executive Summary",
       description:
@@ -1744,6 +1774,8 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     platform: "Web",
     discipline: "Full-stack",
     status: "Completed",
+    summary:
+      "Web Developer — Replaced manual cafe order tracking with a web POS, ingredient stock mapping, and thermal receipts.",
     overview: {
       title: "Project Context",
       description:
@@ -1796,6 +1828,8 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     platform: "Web",
     discipline: "Backend",
     status: "Archived",
+    summary:
+      "Web Developer — Built relational database architecture and catalog logic to keep a fashion storefront stable under traffic spikes.",
     overview: {
       title: "Project Overview",
       description:
@@ -1848,6 +1882,8 @@ const PROJECT_EN_TRANSLATIONS: Record<string, ProjectTranslation> = {
     platform: "Mobile",
     discipline: "Full-stack",
     status: "Live",
+    summary:
+      "Lead Developer & UI/UX — Eliminated manual receipt retyping using ML Kit OCR, quick editing, and 58/80mm Bluetooth ESC/POS printing.",
     overview: {
       title: "Project Overview",
       description:
@@ -1905,11 +1941,15 @@ const STATUS_ID: Record<string, string> = {
 
 const TRACK_SEED: Record<
   string,
-  { tracks: ProjectTrack[]; canonicalTrack: ProjectTrack }
+  { tracks: ProjectTrack[]; canonicalTrack: ProjectTrack; slug?: string }
 > = {
   "solvera-revamp": { tracks: ["design"], canonicalTrack: "design" },
   "sialam-app": { tracks: ["design"], canonicalTrack: "design" },
-  "digiproc-hydro": { tracks: ["engineering"], canonicalTrack: "engineering" },
+  "digiproc-hydro": {
+    tracks: ["engineering"],
+    canonicalTrack: "engineering",
+    slug: "hyroc",
+  },
   arcore: { tracks: ["engineering"], canonicalTrack: "engineering" },
   sadulas: { tracks: ["engineering"], canonicalTrack: "engineering" },
   "e-absensi": { tracks: ["engineering"], canonicalTrack: "engineering" },
@@ -1929,7 +1969,7 @@ for (const project of PROJECTS_DATA) {
   if (mapped) {
     project.data.tracks = mapped.tracks;
     project.data.canonicalTrack = mapped.canonicalTrack;
-    project.data.slug = project.id;
+    project.data.slug = mapped.slug || project.id;
   }
 }
 
@@ -1944,6 +1984,7 @@ for (const project of PROJECTS_DATA) {
       client: data.client,
       role: data.role,
       status: STATUS_ID[data.status] || data.status,
+      summary: data.summary,
       overview: data.overview,
       sections: data.sections,
       problem: data.problem,

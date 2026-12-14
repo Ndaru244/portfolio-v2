@@ -65,6 +65,7 @@ export interface ProjectTranslation {
   client?: string;
   role?: string;
   status?: string;
+  summary?: string;
   overview?: ProjectOverview;
   sections?: ProjectSection[];
   problem?: string;
@@ -89,6 +90,7 @@ export interface Project {
   client: string;
   role: string;
   status: string;
+  summary?: string;
   order: number;
   featured?: boolean;
   tracks?: ProjectTrack[];

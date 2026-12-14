@@ -29,7 +29,12 @@
       },
       {
         "source": "/project/digiproc-hydro",
-        "destination": "/engineering/digiproc-hydro",
+        "destination": "/engineering/hyroc",
+        "type": 301
+      },
+      {
+        "source": "/engineering/digiproc-hydro",
+        "destination": "/engineering/hyroc",
         "type": 301
       },
       {
