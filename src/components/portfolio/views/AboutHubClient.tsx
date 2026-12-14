@@ -37,7 +37,7 @@ export default function AboutHubClient() {
           ]}
           className="mb-8"
         />
-        <AboutSection profile={profile} />
+        <AboutSection profile={profile} heading="h1" />
         <ExperienceSection experience={experience} />
         {showCertificates ? (
           <CertificatesSection certificates={certificates} />

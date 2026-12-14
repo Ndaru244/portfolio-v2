@@ -26,8 +26,7 @@ export default function TrackProjectsSection({ track, projects }: Props) {
 
   return (
     <section className="section-spacing">
-      <p className="section-label mb-3">{t("selectedWork")}</p>
-      <h2 className="section-title mb-8">{t("projectsTitle")}</h2>
+      <h2 className="sr-only">{t("projectsTitle")}</h2>
       <div className="grid grid-cols-1 gap-8 md:gap-10">
         {projects.map((project, i) => {
           const href = projectHref(project);
@@ -47,18 +46,18 @@ export default function TrackProjectsSection({ track, projects }: Props) {
               }}
               className="bento-card"
             >
-              <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+              <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center">
                 <Link
                   href={href}
-                  className="relative min-h-52 md:min-h-full bg-muted ui-frame border-0 md:rounded-none overflow-hidden"
+                  className="relative aspect-[2/1] ui-frame lg:ml-7 focus-visible:outline-offset-[-3px]"
                 >
                   <ImageWithFallback
                     src={project.thumbnail}
                     alt={project.title}
                     fill
-                    className="object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
-                    sizes="(max-width: 768px) 100vw, 45vw"
-                    fallbackText="Project"
+                    className="object-contain transition-transform duration-200 hover:scale-[1.02]"
+                    sizes="(max-width: 1023px) 100vw, 45vw"
+                    fallbackText={project.title}
                   />
                 </Link>
                 <div className="p-5 sm:p-7 space-y-4">

@@ -95,12 +95,24 @@
         ]
       },
       {
-        "source": "**/*.@(js|css|woff2|webp|png|jpg|jpeg|svg|ico)",
+        "source": "/_next/static/**",
         "headers": [
           {
             "key": "Cache-Control",
             "value": "public,max-age=31536000,immutable"
           }
+        ]
+      },
+      {
+        "source": "/!(_next){,/**}",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
+        ]
+      },
+      {
+        "source": "/",
+        "headers": [
+          { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
         ]
       }
     ]

@@ -56,17 +56,13 @@ export default function Header({ profile }: Props) {
 
   useEffect(() => {
     if (!menuOpen) return;
-    const onPointerDown = (event: MouseEvent) => {
-      if (
-        panelRef.current &&
-        !panelRef.current.contains(event.target as Node)
-      ) {
-        setMenuOpen(false);
-      }
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
     };
-    document.addEventListener("mousedown", onPointerDown);
-    return () => document.removeEventListener("mousedown", onPointerDown);
-  }, [menuOpen, panelRef]);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [menuOpen]);
 
   const socialLinks = HEADER_ITEMS.map((key) => {
     const url = socials[key];
@@ -178,21 +174,28 @@ export default function Header({ profile }: Props) {
             <Button
               type="button"
               variant="icon"
-              className="lg:hidden"
+              className="size-12 cursor-pointer lg:hidden"
               aria-expanded={menuOpen}
               aria-controls={menuId}
               aria-label={menuOpen ? t("closeMenu") : t("openMenu")}
-              onClick={() => setMenuOpen((open) => !open)}
+              onClick={() => setMenuOpen(!menuOpen)}
             >
               {menuOpen ? (
-                <X className="w-4 h-4" aria-hidden />
+                <X className="pointer-events-none size-5" aria-hidden />
               ) : (
-                <Menu className="w-4 h-4" aria-hidden />
+                <Menu className="pointer-events-none size-5" aria-hidden />
               )}
             </Button>
           </div>
         </div>
 
+        {menuOpen && (
+          <div
+            aria-hidden
+            className="absolute inset-x-0 top-full h-dvh bg-black/40 lg:hidden"
+            onClick={() => setMenuOpen(false)}
+          />
+        )}
         <AnimatePresence>
           {menuOpen && (
             <motion.div
@@ -205,7 +208,7 @@ export default function Header({ profile }: Props) {
               animate={{ opacity: 1, y: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
               transition={{ duration: reduceMotion ? 0.01 : 0.2 }}
-              className="lg:hidden border-t border-border bg-background"
+              className="relative max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-border bg-background lg:hidden"
             >
               <nav
                 className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-1"

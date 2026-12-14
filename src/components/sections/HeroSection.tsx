@@ -18,7 +18,7 @@ export default function HeroSection({ profile }: Props) {
   const [resumeOpen, setResumeOpen] = useState(false);
 
   return (
-    <section id="hero" className="mb-10 md:mb-12">
+    <section id="hero" className="border-b border-border pb-9 sm:py-10 lg:pb-14">
       <motion.div
         data-enter
         initial={reduceMotion ? false : { opacity: 0, y: 12 }}
@@ -27,31 +27,55 @@ export default function HeroSection({ profile }: Props) {
           duration: reduceMotion ? 0.01 : 0.45,
           ease: [0.22, 1, 0.36, 1],
         }}
-        className="space-y-5 max-w-3xl border-l-[3px] border-l-[var(--accent)] pl-5 sm:pl-6"
+        className="grid gap-5 lg:grid-cols-2 lg:gap-12 lg:items-center"
       >
-        <p className="section-label">{profile.status}</p>
-        <h1 className="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.026em]">
-          {profile.name}
-        </h1>
-        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-[48ch]">
-          {profile.bio_short || profile.role}
-        </p>
-        <p className="text-sm text-muted-foreground inline-flex items-center gap-1.5">
-          <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden />
-          {profile.location}
-        </p>
-        <div className="flex flex-wrap gap-3 pt-1">
-          <Button href="/contact" variant="primary" size="md">
-            {t("contact")}
-          </Button>
-          <Button
-            type="button"
-            variant="secondary"
-            size="md"
-            onClick={() => setResumeOpen(true)}
-          >
-            {t("resume")}
-          </Button>
+        <div className="space-y-5">
+          <div className="flex items-center gap-4">
+            {profile.avatar_url && (
+              <motion.img
+                key={profile.avatar_url}
+                src={profile.avatar_url}
+                alt=""
+                width={64}
+                height={64}
+                fetchPriority="high"
+                className="size-14 sm:size-16 rounded-full object-cover"
+                onError={(event) => {
+                  event.currentTarget.hidden = true;
+                }}
+              />
+            )}
+            <div className="space-y-1 text-sm">
+              <p className="font-medium text-accent">{profile.status}</p>
+              <p className="flex items-center gap-1.5 text-muted-foreground">
+                <MapPin className="size-3.5 shrink-0" aria-hidden />
+                {profile.location}
+              </p>
+            </div>
+          </div>
+          <h1 className="font-display text-balance text-[clamp(2.25rem,11.5vw,3.75rem)] lg:text-[clamp(3.5rem,5.5vw,4.5rem)] leading-[1.05]">
+            {profile.name}
+          </h1>
+        </div>
+        <div className="space-y-3">
+          <p className="text-balance text-lg sm:text-2xl font-medium">{profile.role}</p>
+          <p className="text-balance text-base sm:text-lg text-muted-foreground leading-relaxed max-w-[44ch]">
+            {profile.bio_short}
+          </p>
+          <div className="flex gap-3 pt-3">
+            <Button href="/contact" variant="primary" size="md" className="flex-1 sm:flex-none">
+              {t("contact")}
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              size="md"
+              className="flex-1 sm:flex-none"
+              onClick={() => setResumeOpen(true)}
+            >
+              {t("resume")}
+            </Button>
+          </div>
         </div>
       </motion.div>
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />

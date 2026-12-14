@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 @source "../**/*.{ts,tsx}";
 @theme {
   --color-background: var(--background);
@@ -24,7 +25,7 @@
   --primary: #1f2b4d;
   --primary-foreground: #ffffff;
   --muted: #f4f4f2;
-  --muted-foreground: #646b81;
+  --muted-foreground: #4d566b;
   --border: #e4e2dc;
   --accent: #0f766e;
   --radius: 0.75rem;
@@ -47,7 +48,7 @@
   --primary: #0f766e;
   --primary-foreground: #ffffff;
   --muted: #111417;
-  --muted-foreground: #939597;
+  --muted-foreground: #a3a6ab;
   --border: #2a2e33;
   --accent: #2dd4bf;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
@@ -82,6 +83,10 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+}
+
+html:has(:focus-visible) {
+  scroll-behavior: auto;
 }
 
 body {
@@ -246,6 +251,22 @@ button:focus-visible,
   border-radius: var(--radius-sharp);
 }
 
+@media (scripting: none), (prefers-reduced-motion: reduce) {
+  header,
+  main,
+  main [data-enter],
+  main section,
+  main article {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .picture-develop {
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -254,10 +275,5 @@ button:focus-visible,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-
-  .picture-develop {
-    filter: none !important;
-    transform: none !important;
   }
 }

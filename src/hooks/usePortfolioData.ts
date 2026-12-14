@@ -84,7 +84,15 @@ function readCache(): CacheStructure | null {
   try {
     const raw = localStorage.getItem(CACHE_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as CacheStructure;
+    const cached = JSON.parse(raw) as CacheStructure;
+    if (
+      !Number.isFinite(cached.timestamp) ||
+      cached.timestamp > Date.now() ||
+      !Array.isArray(cached.data?.projects) ||
+      !Array.isArray(cached.data.experience) ||
+      !Array.isArray(cached.data.certificates)
+    ) return null;
+    return cached;
   } catch {
     return null;
   }
@@ -123,6 +131,37 @@ function getInitialData(): PortfolioData {
   return getSeedPortfolioData();
 }
 
+let pendingFetch: Promise<PortfolioData> | null = null;
+
+async function loadPortfolio(): Promise<PortfolioData> {
+  const [profile, projects, skills, experience, certificates, navigation, settings] =
+    await withTimeout(
+      Promise.all([
+        getProfile(),
+        getProjects(),
+        getSkills(),
+        getExperiences(),
+        getCertificates(),
+        getNavigation(),
+        getSettings(),
+      ]),
+      FETCH_TIMEOUT_MS,
+    );
+
+  const seed = getSeedPortfolioData();
+  const data = {
+    profile: profile ?? seed.profile,
+    projects: projects.length ? projects : seed.projects,
+    skills: skills.length ? skills : seed.skills,
+    experience: experience.length ? experience : seed.experience,
+    certificates: certificates.length ? certificates : seed.certificates,
+    navigation: navigation ?? seed.navigation,
+    settings: settings ?? seed.settings,
+  };
+  writeCache(data);
+  return data;
+}
+
 export function usePortfolioData() {
   const [data, setData] = useState<PortfolioData>(getInitialData);
   const [loading, setLoading] = useState(false);
@@ -130,14 +169,6 @@ export function usePortfolioData() {
   const fetchingRef = useRef(false);
   const requestIdRef = useRef(0);
   const lastFetchAtRef = useRef(0);
-
-  useEffect(() => {
-    const cached = readCache();
-    if (!(cached && Date.now() - cached.timestamp < EXPIRATION_TIME)) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate cache before remote fetch
-    setData(cached.data);
-    lastFetchAtRef.current = cached.timestamp;
-  }, []);
 
   const fetchData = useCallback(async (isBackground = false) => {
     if (fetchingRef.current && isBackground) return;
@@ -149,46 +180,19 @@ export function usePortfolioData() {
       if (isBackground) setIsRefetching(true);
       else setLoading(true);
 
-      const [
-        profile,
-        projects,
-        skills,
-        experience,
-        certificates,
-        navigation,
-        settings,
-      ] = await withTimeout(
-        Promise.all([
-          getProfile(),
-          getProjects(),
-          getSkills(),
-          getExperiences(),
-          getCertificates(),
-          getNavigation(),
-          getSettings(),
-        ]),
-        FETCH_TIMEOUT_MS,
-      );
-
+      pendingFetch ??= loadPortfolio().finally(() => {
+        pendingFetch = null;
+      });
+      const newData = await pendingFetch;
       if (requestId !== requestIdRef.current) return;
-
-      const seed = getSeedPortfolioData();
-      const newData: PortfolioData = {
-        profile: profile ?? seed.profile,
-        projects: projects.length ? projects : seed.projects,
-        skills: skills.length ? skills : seed.skills,
-        experience: experience.length ? experience : seed.experience,
-        certificates: certificates.length ? certificates : seed.certificates,
-        navigation: navigation ?? seed.navigation,
-        settings: settings ?? seed.settings,
-      };
-
-      writeCache(newData);
       setData(newData);
       lastFetchAtRef.current = Date.now();
     } catch (error) {
       console.error("Gagal mengambil data:", error);
-      // Keep current seed/cache content so the page never stays blank.
+      const cached = readCache();
+      if (cached && Date.now() - cached.timestamp < EXPIRATION_TIME) {
+        setData(cached.data);
+      }
     } finally {
       if (requestId === requestIdRef.current) {
         setLoading(false);
@@ -224,10 +228,12 @@ export function usePortfolioData() {
       }, FOCUS_REFETCH_DEBOUNCE_MS);
     };
 
+    window.addEventListener("online", scheduleRefetch);
     window.addEventListener("focus", scheduleRefetch);
     document.addEventListener("visibilitychange", scheduleRefetch);
     return () => {
       window.clearTimeout(debounceTimer);
+      window.removeEventListener("online", scheduleRefetch);
       window.removeEventListener("focus", scheduleRefetch);
       document.removeEventListener("visibilitychange", scheduleRefetch);
     };

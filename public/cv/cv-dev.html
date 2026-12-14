@@ -4,7 +4,6 @@
         <meta charset="UTF-8" />
         <title>Ndaru L Santosa — Software Engineer</title>
         <style>
-            @import url("https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap");
 
             :root {
                 --ink: #1f2b4d;
@@ -415,9 +414,10 @@
                 body,
                 .page {
                     width: 210mm;
-                    height: 297mm;
+                    min-height: 297mm;
+                    height: auto;
                     margin: 0;
-                    overflow: hidden;
+                    overflow: visible;
                 }
             }
         </style>
@@ -434,7 +434,7 @@
             <aside class="sidebar">
                 <div class="profile">
                     <img
-                        src="https://ndaru-portfolio.web.app/assets/img/My-Avatar.webp"
+                        src="../assets/img/My-Avatar.webp"
                         alt="Ndaru L Santosa"
                         class="avatar"
                     />

@@ -409,7 +409,7 @@ export const NAVIGATION_DATA: Navigation = {
 
 export const SETTINGS_DATA: Settings = {
   siteUrl: "https://ndaru-portfolio.web.app",
-  defaultTheme: "dark",
+  defaultTheme: "system",
   showCertificates: true,
   showTechStack: true,
   showTestimonials: false,

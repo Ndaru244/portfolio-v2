@@ -24,7 +24,7 @@ export default function ContactHubClient() {
           ]}
           className="mb-8"
         />
-        <ContactSection profile={profile} />
+        <ContactSection profile={profile} heading="h1" />
       </main>
     </SiteShell>
   );

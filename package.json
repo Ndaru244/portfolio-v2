@@ -7,8 +7,11 @@
     "node": ">=20.9.0"
   },
   "scripts": {
+    "build:cv": "node scripts/build-cv.mjs",
+    "predev": "npm run build:cv",
     "dev": "next dev",
-    "build": "mv src/app/admin src/.admin-temp 2>/dev/null || true; next build --webpack; mv src/.admin-temp src/app/admin 2>/dev/null || true",
+    "prebuild": "npm run build:cv",
+    "build": "if [ -d src/app/admin ]; then test ! -e src/.admin-temp && mv src/app/admin src/.admin-temp || exit 1; trap 'mv src/.admin-temp src/app/admin' EXIT; fi; next build --webpack",
     "start": "npx --yes serve@latest out",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",

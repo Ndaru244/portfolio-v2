@@ -6,9 +6,10 @@ import { useLanguage } from "@/components/layout/LanguageProvider";
 
 interface Props {
   profile: Profile;
+  heading?: "h1" | "h2";
 }
 
-export default function AboutSection({ profile }: Props) {
+export default function AboutSection({ profile, heading: Heading = "h2" }: Props) {
   const { t } = useLanguage();
   const reduceMotion = useReducedMotion();
 
@@ -16,13 +17,14 @@ export default function AboutSection({ profile }: Props) {
     <motion.section
       id="about"
       className="section-spacing"
-      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: reduceMotion ? 0.01 : 0.45 }}
+      initial={Heading === "h1" && !reduceMotion ? { y: 12 } : false}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.2 }}
     >
       <p className="section-label mb-3">{t("about")}</p>
-      <h2 className="section-title mb-5 max-w-3xl">{t("aboutTitle")}</h2>
+      <Heading className="section-title text-balance mb-5 max-w-3xl">
+        {t("aboutTitle")}
+      </Heading>
       <p className="text-muted-foreground leading-relaxed text-base md:text-lg max-w-[65ch]">
         {profile.bio_long}
       </p>

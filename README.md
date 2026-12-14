@@ -21,6 +21,12 @@ npm run dev
 
 Buka [http://localhost:3000](http://localhost:3000).
 
+## CV
+
+Edit `public/cv/cv-uiux.html` dan `public/cv/cv-dev.html`. Jalankan `npm run build:cv` untuk memperbarui kedua PDF saat dev server sudah berjalan. Buka ulang pratinjau untuk melihat perubahan.
+
+`npm run dev` dan `npm run build` otomatis membuat PDF sebelum Next.js berjalan. Script memakai `google-chrome` dalam mode headless. Atur `CHROME_PATH` jika lokasi Chrome atau Chromium berbeda. Build gagal bila konten melebihi satu halaman A4. Untuk memperbarui folder `out/`, jalankan `npm run build`.
+
 ## Environment
 
 Salin dari `.env.example` ke `.env.local` (file ini di-gitignore):
