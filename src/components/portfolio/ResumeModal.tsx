@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronRight, Code2, Palette, X } from "lucide-react";
+import { ChevronRight, Code2, FileText, Palette, X } from "lucide-react";
 import { useLanguage } from "@/components/layout/LanguageProvider";
 import { useDialogFocus } from "@/hooks/useDialogFocus";
 import Button from "@/components/ui/Button";
@@ -16,6 +16,7 @@ interface Props {
 const resumes = [
   { key: "uiux", path: "/cv/cv-uiux", icon: Palette },
   { key: "softwareEngineer", path: "/cv/cv-dev", icon: Code2 },
+  { key: "fullResume", path: "/cv/cv-ndaru-santosa-resume", icon: FileText },
 ] as const;
 
 type Resume = (typeof resumes)[number];

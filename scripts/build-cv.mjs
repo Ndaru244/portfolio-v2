@@ -41,7 +41,7 @@ const timeout = setTimeout(() => pending?.reject(new Error("CV build timed out")
 
 try {
   const files = new Map();
-  for (const name of ["cv-uiux", "cv-dev"]) {
+  for (const name of ["cv-uiux", "cv-dev", "cv-ndaru-santosa-resume"]) {
     const path = resolve("public/cv", name);
     const { targetId } = await send("Target.createTarget", { url: "about:blank" });
     const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
